@@ -1,0 +1,28 @@
+\chapter{Parte I: Métodos (completada)}
+
+\section{Datos}
+OASIS-3 \citep{lamontagne2019}: imágenes T1w longitudinales y evaluaciones clínicas (CDR, MMSE).
+
+\section{Construcción de la cohorte}
+Se seleccionaron 20 sujetos \textbf{Sano\_Estable} (CDR mínimo = máximo = 0 y MMSE mínimo = 30) y 20 \textbf{Progresion\_CDR3} (MMSE inicial $\geq 29$, MMSE final $<25$, CDR inicial 0 y final $\geq 1$), ordenados por estabilidad o caída del MMSE y por número de visitas. Para cada sujeto se definieron una sesión basal y una de seguimiento.
+
+\begin{table}[h]\centering
+\caption{Cohorte final.}
+\begin{tabular}{lcccc}\toprule
+Grupo & Seleccionados & Procesados & CDR basal $\to$ seg. & Intervalo (años) \\\midrule
+Sano\_Estable & 20 & 17 & 0 $\to$ 0 & 7.1 [2.8--15.2] \\
+Progresion\_CDR3 & 20 & 12 & 0 $\to$ 3 & 5.0 [1.3--12.0] \\\midrule
+Total & 40 & 29 & & \\\bottomrule
+\end{tabular}\end{table}
+
+Los 11 sujetos excluidos se perdieron por imágenes faltantes, inconsistencias de geometría o fallas del procesamiento. \todo{motivo por sujeto}
+
+\section{Pipeline}
+\begin{enumerate}
+  \item \textbf{Corrección N4.} \todo{confirmar con el script por lotes; no hay código verificable}
+  \item \textbf{Registro SyN} (ANTsPy 0.6.3): \texttt{fixed} = T1 basal, \texttt{moving} = T1 de seguimiento, \texttt{type\_of\_transform='SyN'} (afín + deformable), parámetros por defecto. Tiempo: $1.26 \pm 0.12$ min por sujeto.
+  \item \textbf{Jacobiano:} \texttt{create\_jacobian\_determinant\_image} sobre el campo deformable (\texttt{fwdtransforms[0]}), en el espacio del basal. No incluye la componente afín.
+  \item \textbf{Control de calidad:} inversiones topológicas ($J \le 0$), rangos de $J$ y geometría de cada volumen.
+  \item \textbf{Biomarcadores} sobre $\Omega = \{J > 0.1\}$: mediana de $J$ (\texttt{J\_hipocampo\_mediano}; \todo{actualmente global, sin máscara hipocampal}), mediana de $\log J$ (\texttt{Log\_J\_mediano}) y porcentaje de vóxeles con $J \le 0.85$ (\texttt{Pct\_Atrofia\_J085}).
+  \item \textbf{Comparación entre grupos:} prueba U de Mann--Whitney bilateral.
+\end{enumerate}

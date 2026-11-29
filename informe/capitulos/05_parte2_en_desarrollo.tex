@@ -1,0 +1,30 @@
+\chapter{Parte II: Trabajo en desarrollo}
+\endesarrollo
+
+\section{Objetivo}
+Estudiar la covariación entre factores sistémicos y biomarcadores cerebrales mediante PLS conductual, siguiendo \citet{farahani2026}.
+
+\section{Diseño actual}
+\begin{table}[h]\centering
+\caption{Diseño PLS acordado.}
+\begin{tabular}{lll}\toprule
+Caso & X (sistémicas) & Y (cerebrales) \\\midrule
+1 & BMI, MAP, APOE4\_carrier & Hippo\_norm, Centiloid \\
+2 & BMI, MAP, APOE4\_carrier, HTA, Diabetes & Hippo\_norm, Centiloid \\\bottomrule
+\end{tabular}\end{table}
+
+Subgrupos: CN y MCI, cada uno por sexo. Dementia se excluyó por bajo tamaño muestral. \todo{N por subgrupo}
+
+\section{Método}
+\texttt{pyls.behavioral\_pls}, 1000 permutaciones y 1000 remuestreos bootstrap (seed 0), z-score de las variables continuas e IC 95\,\% por percentiles con alineación de Procrustes.
+
+\section{Experimentos exploratorios}
+Se probaron diseños previos: Modelo C (X = edad, Centiloid, Hippo\_norm; Y = CDR, MMSE), análisis de los scores de LV1 por grupo, y PLS por grupo y sexo con Y clínico. Las figuras están en \texttt{results/parte2\_pls\_en\_desarrollo/} como registro, no como resultados.
+
+\section{Pendiente}
+\begin{itemize}
+  \item Validación final de biomarcadores (ventana temporal, criterio de grupo cognitivo).
+  \item Integración definitiva cuerpo--cerebro.
+  \item Incorporación de los biomarcadores Jacobianos al PLS.
+  \item Optimización de las variables cerebrales.
+\end{itemize}

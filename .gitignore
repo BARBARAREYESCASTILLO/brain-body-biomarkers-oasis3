@@ -1,0 +1,38 @@
+# Datos OASIS-3 (acuerdo de uso: no redistribuir)
+OASIS3_data_files/
+jacobianos/
+data/
+*.nii
+*.nii.gz
+*.mgz
+*.mgh
+*.zip
+*.csv
+*.tsv
+*.xlsx
+*.npy
+*.pkl
+*.whl
+
+# Entregas con figuras que muestran IDs de sujetos
+docs/entregas/
+
+# Entornos y cachés
+.venv*
+__pycache__/
+.ipynb_checkpoints/
+
+# LaTeX
+informe/*.aux
+informe/*.log
+informe/*.out
+informe/*.toc
+informe/*.bbl
+informe/*.blg
+informe/*.synctex.gz
+informe/*.pdf
+
+# Sistema
+desktop.ini
+Thumbs.db
+~$*
