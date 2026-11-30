@@ -2,7 +2,7 @@
 
 **Integración de Biomarcadores Estructurales y Derivados de Determinantes Jacobianos para el Estudio Longitudinal del Envejecimiento Cerebral**
 
-Bárbara Paulina Reyes Castillo · *carrera: pendiente* · BME423 – Procesamiento Digital de Imágenes Médicas
+Bárbara Paulina Reyes Castillo · Ingeniería Civil Biomédica, Universidad de Valparaíso · BME423 – Procesamiento Digital de Imágenes Médicas
 
 📄 **Informe:** [`informe/main.pdf`](informe/main.pdf) · Presentación: presencial
 

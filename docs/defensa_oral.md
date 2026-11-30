@@ -123,7 +123,7 @@ Se arman 1000 muestras nuevas sacando personas al azar, con repetición, y se re
 
 ## Sobre el estado del trabajo (para dejarlo claro desde el inicio)
 
-- **Parte I (completada):** pipeline de Jacobianos con 29 sujetos (17 sanos estables, 12 progresores a CDR 3), biomarcadores y figuras longitudinales.
-- **Parte II (en desarrollo):** PLS Brain-Body con diseño definido (Casos 1 y 2), con experimentos exploratorios. Pendiente: validar los biomarcadores, integrar los Jacobianos al PLS y optimizar las variables cerebrales.
+- **Parte I (completada):** pipeline de Jacobianos con 29 sujetos (17 sanos estables, 12 conversores), biomarcadores y figuras longitudinales.
+- **Parte II (en desarrollo):** PLS cerebro–cuerpo en la misma cohorte, con X = 3 biomarcadores Jacobianos e Y = edad, BMI, MAP, APOE4, hipertensión y diabetes. Resultado preliminar: sin LV significativas (LV1 p = 0.26; MAP es la única carga estable). Pendiente: máscara cerebral, tasas anualizadas y optimización de las variables cerebrales.
 
 Frase sugerida: *"La primera parte construyó biomarcadores estructurales individuales a partir del registro longitudinal; la segunda, en curso, busca integrarlos con factores sistémicos para entender la relación cuerpo–cerebro en el envejecimiento."*
