@@ -4,7 +4,7 @@
 
 Bárbara Paulina Reyes Castillo · *carrera: pendiente* · BME423 – Procesamiento Digital de Imágenes Médicas
 
-📄 **Informe:** [`informe/main.pdf`](informe/main.pdf) · 🎥 **Presentación grabada:** *enlace pendiente*
+📄 **Informe:** [`informe/main.pdf`](informe/main.pdf) · Presentación: presencial
 
 ---
 
