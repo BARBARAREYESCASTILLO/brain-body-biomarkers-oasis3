@@ -1,6 +1,8 @@
-"""PLS cerebro-cuerpo en la cohorte longitudinal de la Parte I (29 sujetos con Jacobiano).
+"""PLS cerebro-cuerpo con TODOS los sujetos juntos (29, sin separar por grupo).
 
-TRABAJO EN DESARROLLO (Parte II). Orientación como Farahani et al. (2026):
+Análisis anterior de la Parte II, conservado como referencia. El análisis vigente es
+../pls_farahani_por_grupo.py (un PLS por grupo, adaptado del código de Farahani, scores por sexo).
+Orientación como Farahani et al. (2026):
     X (cerebro): los 3 biomarcadores de la Parte I: J_hipocampo_mediano, Log_J_mediano, Pct_Atrofia_J085
     Y (cuerpo):  Edad, BMI, MAP, APOE4_carrier, Hipertensión, Diabetes
 Sin estratificar por sexo (Sano_Estable: 13 mujeres / 4 hombres).
@@ -10,7 +12,7 @@ analisis_PLS_farahani/scripts/pls_analisis.py: 1000 permutaciones, 1000 bootstra
 validación cruzada 80/20 (100 particiones) con su propia permutación.
 
 Uso:  python pls_cohorte_jacobianos.py
-Salida: results/parte2_pls_en_desarrollo/cohorte_jacobianos/ (figuras + resumen.md, sin datos por sujeto)
+Salida: results/parte2_pls_en_desarrollo/pls_todos_los_sujetos/ (figuras + resumen.md, sin datos por sujeto)
 """
 from pathlib import Path
 
@@ -26,7 +28,7 @@ BASE = Path(r"G:\Otros ordenadores\Mi PC\Barbara_Reyes")   # ver config/rutas_es
 CSV_COHORTE = BASE / "cohort_20v20.csv"
 CSV_JACOBIANOS = BASE / "Magíster_proce" / "datos_jacobianos_reales.csv"
 CSV_MAESTRO = BASE / "dataset_PLS_maestro.csv"
-SALIDA = Path(__file__).resolve().parents[2] / "results" / "parte2_pls_en_desarrollo" / "cohorte_jacobianos"
+SALIDA = Path(__file__).resolve().parents[3] / "results" / "parte2_pls_en_desarrollo" / "pls_todos_los_sujetos"
 
 X_VARS = {"J_hipocampo_mediano": "J mediano", "Log_J_mediano": "Log-J mediano", "Pct_Atrofia_J085": "% atrofia (J ≤ 0.85)"}
 Y_VARS = {"Age": "Edad", "BMI": "BMI", "MAP": "Presión arterial media", "APOE4_carrier": "APOE ε4 portador",

@@ -38,6 +38,6 @@ Fechas reconstruidas desde las fechas de modificación de los archivos del proye
 | 21-10 11:33 | Scores de LV1 por grupo | `exploratorio_previo/analisis_LV1_grupos.py` |
 | 21-10 11:39–12:16 | PLS por grupo × sexo | `run_PLS_grupos_sexo.py` (no incluido), `exploratorio_previo/run_PLS_grupos_sexo_2x2.py` |
 | 21-10 12:52 | Casos 1 y 2 con subgrupos CN/MCI × sexo (**descartado después**) | `exploratorio_previo/run_PLS_sistemico_cerebral.py` |
-| 29-11 | **Diseño vigente**: PLS en la cohorte de la Parte I (sanos vs conversores, N = 29), X = 3 biomarcadores Jacobianos, Y = cuerpo | `pls_cohorte_jacobianos.py` |
-| TODO | Validación de biomarcadores, integración con Jacobianos | Pendiente |
-| TODO | Entrega final | Pendiente |
+| 29-11 | PLS con los 29 sujetos juntos (referencia), X = 3 biomarcadores Jacobianos, Y = cuerpo | `pls_todos_los_sujetos/pls_cohorte_jacobianos.py` |
+| 30-11 | **Análisis final**: PLS por grupo adaptado del código de Farahani, scores por sexo | `pls_farahani_por_grupo.py` |
+| 30-11 | Informe final (LaTeX) | `informe/main.pdf` |

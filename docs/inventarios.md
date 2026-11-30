@@ -52,12 +52,15 @@ Convención de colores: **rojo = contracción, azul = expansión**. Ninguna figu
 
 No incluidas, por origen no verificado: `comparacion_3_metodos_partial_corr.png`, `comparacion_de_métodos.png`, `comparacion_sanos_vs_conversores.png`, `boxplots_comparación.png` (carpeta `figuras_reporte/` de la raíz del proyecto original).
 
-### Parte II – preliminares (`results/parte2_pls_en_desarrollo/cohorte_jacobianos/`)
+### Parte II (`results/parte2_pls_en_desarrollo/pls_por_grupo/<grupo>/`)
 
 | Figura | Script |
 |---|---|
-| `LV{1,2,3}_scores.png` (marcador = grupo sano/conversor, color = edad) | `pls_cohorte_jacobianos.py` |
-| `LV{1,2,3}_cargas.png` | `pls_cohorte_jacobianos.py` |
-| `resumen.md` (tabla de LV, cargas y descriptivos por grupo) | `pls_cohorte_jacobianos.py` |
+| `varianza_explicada.png` | `pls_farahani_por_grupo.py` |
+| `LV{1,2}_scores_por_sexo.png` (scores cerebro vs cuerpo por sexo + comparación mujer/hombre) | `pls_farahani_por_grupo.py` |
+| `LV{1,2}_cargas_cuerpo.png`, `LV{1,2}_cargas_cerebro.png` (IC 95 %; rojo = estable) | `pls_farahani_por_grupo.py` |
+| `../resumen.md` (LV, cargas, scores por sexo) | `pls_farahani_por_grupo.py` |
+
+Referencia (PLS con todos los sujetos juntos): `results/parte2_pls_en_desarrollo/pls_todos_los_sujetos/`, script `pls_todos_los_sujetos/pls_cohorte_jacobianos.py`.
 
 Diseño previo **descartado** (subgrupos CN/MCI): figuras en `results/parte2_pls_en_desarrollo/exploratorio_previo/figuras/`, scripts en `scripts/parte2_pls_en_desarrollo/exploratorio_previo/`.

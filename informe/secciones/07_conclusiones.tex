@@ -2,19 +2,16 @@
 
 \subsection{Conclusiones}
 \begin{itemize}
-  \item Se implementó un pipeline longitudinal con registro SyN y determinante Jacobiano para una cohorte de OASIS-3 de sanos estables y conversores. Los 29 sujetos procesados pasaron el control de calidad, sin inversiones topológicas.
-  \item Los mapas de log-Jacobiano muestran patrones visibles de contracción del parénquima y expansión ventricular, más marcados en los conversores.
-  \item Los tres biomarcadores globales definidos no separaron a los grupos, mientras que el volumen hipocampal de FreeSurfer sí lo hizo. La causa principal es metodológica: los biomarcadores se calcularon sin máscara cerebral, sin especificidad regional y sin normalizar por el tiempo de seguimiento.
-  \item El porcentaje de vóxeles con $J\le 0.85$ aumenta con los años de seguimiento, lo que indica que el Jacobiano captura cambio acumulado y que una tasa anualizada sería un mejor biomarcador.
-  \item El análisis PLS cerebro--cuerpo (en desarrollo) no mostró covariación significativa; la presión arterial media fue la única variable sistémica estable.
+  \item Se implementó un pipeline longitudinal con registro SyN y determinante Jacobiano que extrae biomarcadores de cambio estructural cerebral en una cohorte de OASIS-3 de sanos estables y conversores. Los 29 sujetos procesados pasaron el control de calidad, y los mapas longitudinales muestran contracción del parénquima y expansión ventricular, más marcadas en los conversores.
+  \item Por sí solos, los biomarcadores cerebrales globales no distinguieron a los grupos: una medida cerebral aislada entrega una imagen incompleta del envejecimiento.
+  \item Al evaluar esos mismos biomarcadores junto con el perfil sistémico, mediante el PLS de \citet{farahani2026}, cada grupo mostró un patrón cerebro--cuerpo distinto: en los conversores, el cambio cerebral se asoció con la presión arterial media; en los sanos, con la edad y el tiempo de seguimiento.
+  \item Estos resultados apoyan, de forma exploratoria, que no basta con mirar el cerebro: integrar el estado del cuerpo permite ver cómo varían y se relacionan ambas dimensiones, un paso necesario para orientar intervenciones y promover un mejor envejecimiento.
 \end{itemize}
 
 \subsection{Trabajo futuro}
 \begin{enumerate}
-  \item \textbf{Máscara cerebral e hipocampal:} recalcular los biomarcadores solo dentro del cerebro y del hipocampo segmentado.
-  \item \textbf{Tasas anualizadas:} dividir el cambio por los años entre sesiones para comparar velocidades de atrofia.
-  \item \textbf{Biomarcadores regionales:} resumir $\log J$ por región anatómica (por ejemplo, lóbulo temporal medial) siguiendo la metodología de TBM.
-  \item \textbf{Reconstruir el script por lotes} con N4 explícito para asegurar la trazabilidad completa.
-  \item \textbf{PLS:} eliminar la variable redundante, incorporar los biomarcadores corregidos y, si la muestra lo permite, más sujetos de OASIS-3.
-  \item Integrar otras modalidades disponibles en OASIS-3: grosor cortical, difusión (FA/MD), resonancia funcional y biomarcadores cognitivos.
+  \item \textbf{Ampliar la muestra} de OASIS-3 para ajustar un PLS por grupo y por sexo, y evaluar formalmente si la relación cerebro--cuerpo difiere entre mujeres y hombres.
+  \item \textbf{Ampliar el perfil sistémico} con marcadores como los usados por \citet{farahani2026} (análisis de sangre, lípidos, glicemia, función renal y hormonas), disponibles en parte en OASIS-3.
+  \item \textbf{Biomarcadores cerebrales regionales:} calcular el Jacobiano dentro de máscaras anatómicas (por ejemplo, el hipocampo) y como tasa anual, para aumentar su sensibilidad.
+  \item \textbf{Seguimiento longitudinal del cuerpo:} usar las variables sistémicas medidas en ambas sesiones para relacionar el cambio cerebral con el cambio corporal.
 \end{enumerate}

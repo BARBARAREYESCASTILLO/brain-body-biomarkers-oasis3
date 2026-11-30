@@ -21,7 +21,7 @@ La solución tiene dos etapas encadenadas (Figura~\ref{fig:pipeline}). La Parte~
 \node[draw, dashed, inner sep=3mm, fit=(t1)(bio), label={[font=\footnotesize\bfseries]above:Parte I (completada)}] {};
 \node[draw, dashed, inner sep=3mm, fit=(body)(inf), label={[font=\footnotesize\bfseries]below:Parte II (en desarrollo)}] {};
 \end{tikzpicture}}
-\caption{Arquitectura de la solución. Cada sujeto aporta un par de imágenes T1; la Parte~I las reduce a tres biomarcadores y la Parte~II los relaciona con seis variables sistémicas.}
+\caption{Arquitectura de la solución. Cada sujeto aporta un par de imágenes T1; la Parte~I extrae biomarcadores cerebrales de cambio de volumen y la Parte~II los relaciona con seis variables sistémicas, en cada grupo por separado.}
 \label{fig:pipeline}
 \end{figure}
 
@@ -41,25 +41,29 @@ La solución tiene dos etapas encadenadas (Figura~\ref{fig:pipeline}). La Parte~
   \item \textbf{Visualización.} Log-Jacobiano superpuesto a la T1 basal en cortes coronales, con escala divergente común: \textcolor{red!70!black}{rojo = contracción}, \textcolor{blue!70!black}{azul = expansión}. Los casos se eligieron por criterio explícito: el conversor con mayor aumento de CDR (desempate por CDR-SB) y el sano con mayor intervalo de seguimiento, separados por sexo.
 \end{enumerate}
 
-\subsection{Parte II: PLS cerebro--cuerpo}
-Siguiendo a \citet{farahani2026}, $X$ contiene las variables cerebrales (los tres biomarcadores Jacobianos) e $Y$ las sistémicas (edad, BMI, MAP, APOE~$\varepsilon 4$, hipertensión y diabetes). Se analizan los 29 sujetos juntos, sin estratificar por sexo, porque el grupo sano tiene solo 4 hombres. Los grupos no entran al modelo y solo se usan para identificar a los sujetos en los gráficos de scores. El Algoritmo~\ref{alg:pls} resume el procedimiento.
+\subsection{Parte II: evaluación cerebro--cuerpo con PLS}
+La Parte~II evalúa los biomarcadores cerebrales de la Parte~I junto con el perfil sistémico de cada sujeto. Para esto se adaptó el código publicado por \citet{farahani2026}, que aplica PLS conductual con la librería \texttt{pyls} \citep{pyls}. Las decisiones de diseño fueron:
+\begin{itemize}
+  \item \textbf{Bloques.} $X$ (cerebro): \texttt{Log\_J\_mediano} y \texttt{Pct\_Atrofia\_J085}. \texttt{J\_hipocampo\_mediano} se excluye porque $\operatorname{med}(\log J) = \log(\operatorname{med} J)$: es la misma variable que \texttt{Log\_J\_mediano}, y con una muestra pequeña duplicarla da doble peso a una misma medida. $Y$ (cuerpo): edad, BMI, presión arterial media (MAP), APOE~$\varepsilon 4$, hipertensión y diabetes.
+  \item \textbf{Un PLS por grupo.} Farahani ajusta un modelo por sexo. Aquí el bucle se hace por grupo clínico (sanos estables, $n=17$; conversores, $n=12$), porque la pregunta es si la relación cerebro--cuerpo difiere entre quienes envejecen de forma estable y quienes convierten. Un PLS por grupo y sexo no es viable: el subgrupo más pequeño tiene 4 sujetos.
+  \item \textbf{Sexo en los scores.} Dentro de cada grupo, los scores cerebrales y corporales de cada sujeto se comparan entre mujeres y hombres (U de Mann--Whitney).
+\end{itemize}
+El Algoritmo~\ref{alg:pls} resume el procedimiento, que conserva la estructura del código original.
 
 \begin{algorithm}[h]
-\caption{PLS de correlación con inferencia por remuestreo}\label{alg:pls}
+\caption{PLS cerebro--cuerpo por grupo (adaptado de Farahani et al.)}\label{alg:pls}
 \begin{algorithmic}[1]
-\Require $X_{29\times 3}$ (cerebro), $Y_{29\times 6}$ (cuerpo), $B=1000$
-\State $X, Y \gets$ z-score por columna; \quad $R \gets X^\top Y/(n-1)$; \quad $U,S,V \gets \mathrm{SVD}(R)$
-\State Fijar el signo de cada LV para que la carga $Y$ de mayor magnitud sea positiva
-\State $\mathbf{t}_k \gets X\mathbf{u}_k$, \; $\mathbf{w}_k \gets Y\mathbf{v}_k$, \; cargas $\gets \mathrm{corr}(X,\mathbf{w}_k)$, $\mathrm{corr}(Y,\mathbf{t}_k)$
-\For{$b = 1,\dots,B$} \Comment{permutación}
-  \State Permutar las filas de $X$; \; $s^{*}_b \gets$ valores singulares de la nueva $R$
+\Require Por grupo $g \in \{\text{sanos}, \text{conversores}\}$: $X_g$ ($n_g\times 2$), $Y_g$ ($n_g\times 6$), $B=1000$
+\For{cada grupo $g$}
+  \State $X, Y \gets$ z-score por columna
+  \State $\pi_1,\dots,\pi_B \gets$ permutaciones aleatorias de los sujetos \Comment{``spins'' en Farahani}
+  \State $\beta_1,\dots,\beta_B \gets$ remuestreos con reemplazo sin columnas constantes
+  \State $\text{res} \gets \texttt{behavioral\_pls}(X, Y, \text{perm}=\pi, \text{boot}=\beta)$ \Comment{SVD de $X^\top Y$, $p$ e IC de cargas $Y$}
+  \State $\text{xload} \gets \texttt{behavioral\_pls}(Y, X, \text{boot}=\beta)$ \Comment{IC de las cargas cerebrales}
+  \State Orientar cada LV: la carga $Y$ de mayor magnitud positiva
+  \State Graficar scores (cerebro vs cuerpo) por sexo y comparar mujeres vs hombres
+  \State Graficar cargas con IC 95\,\%; estable si el IC no cruza 0
 \EndFor
-\State $p_k \gets (1 + \#\{s^{*}_{b,k} \ge s_k\})/(1+B)$
-\For{$b = 1,\dots,B$} \Comment{bootstrap}
-  \State Remuestrear sujetos con reemplazo, recalcular SVD y alinear con $(U,V)$ por Procrustes
-\EndFor
-\State IC 95\,\% de las cargas por percentiles; $\mathrm{BSR} \gets U / \mathrm{SE}_{boot}(U)$
-\State Validación cruzada: 100 particiones 80/20; $r_{CV}$ = correlación media de scores en el 20\,\%
-\Ensure LV con \% de covarianza, $p_k$, cargas con IC, BSR, $r$ y $r_{CV}$
+\Ensure Por grupo: \% de varianza y $p$ de cada LV, cargas con IC, scores y comparación por sexo
 \end{algorithmic}
 \end{algorithm}

@@ -5,21 +5,23 @@ El envejecimiento cerebral se asocia a cambios estructurales progresivos. Las co
 
 El registro deformable longitudinal ofrece una alternativa: al alinear la resonancia de seguimiento de un sujeto con su resonancia basal, el campo de deformación codifica dónde el tejido se contrajo o se expandió. El determinante Jacobiano de ese campo es una medida local de cambio de volumen, que se ha usado para detectar cambios volumétricos en tumores \citep{maralani2017} y, en morfometría basada en tensores, como biomarcador de Alzheimer \citep{hua2008}.
 
-\textbf{Pregunta de investigación:} ¿es posible usar biomarcadores derivados del Jacobiano de un registro deformable longitudinal para cuantificar los cambios morfológicos asociados a la progresión clínica, y distinguirlos de los observados en el envejecimiento normal?
+Sin embargo, el cerebro no envejece aislado. Factores sistémicos como la presión arterial, el metabolismo, la carga genética (APOE~$\varepsilon 4$) o la diabetes se asocian al envejecimiento cerebral, y su relación con el cerebro puede diferir entre personas y entre sexos \citep{farahani2026,ferretti2018}. Mirar solo el cerebro puede, por lo tanto, ser insuficiente para entender por qué algunas personas envejecen de forma saludable y otras progresan hacia la demencia.
+
+\textbf{Preguntas de investigación:} (1) ¿se pueden extraer, desde un registro deformable longitudinal, biomarcadores que cuantifiquen el cambio estructural cerebral de cada sujeto? y (2) ¿cómo se relacionan esos biomarcadores con el perfil sistémico del cuerpo en personas que envejecen de forma estable y en personas que convierten a demencia?
 
 \subsection{Evolución del proyecto}
-La propuesta inicial buscaba \emph{localizar espacialmente} la atrofia temprana comparando mapas Jacobianos entre sujetos. Al implementarla se observó que cada Jacobiano queda en el espacio nativo de su sujeto, con geometrías distintas (tamaño de matriz, orientación, campo de visión), por lo que la comparación vóxel a vóxel no era directa. En la entrega parcial (15-10-2026) el problema se reformuló hacia \emph{biomarcadores Jacobianos individuales}, que luego pudieran integrarse con variables clínicas y sistémicas. Este informe completa esa línea (Parte~I) y presenta la integración cerebro--cuerpo (Parte~II), que sigue en desarrollo.
+La propuesta inicial buscaba \emph{localizar espacialmente} la atrofia temprana comparando mapas Jacobianos entre sujetos. Al implementarla se observó que cada Jacobiano queda en el espacio nativo de su sujeto, con geometrías distintas (tamaño de matriz, orientación, campo de visión), por lo que la comparación vóxel a vóxel no era directa. En la entrega parcial (15-10-2026) el problema se reformuló hacia \emph{biomarcadores Jacobianos individuales}, que luego pudieran integrarse con variables clínicas y sistémicas. Este informe completa esa línea (Parte~I) y evalúa esos biomarcadores junto con el perfil sistémico de cada sujeto mediante el enfoque PLS cerebro--cuerpo de \citet{farahani2026} (Parte~II).
 
 \subsection{Objetivos}
-\textbf{General:} desarrollar e implementar una metodología de procesamiento de resonancia magnética estructural longitudinal, basada en registro deformable y determinantes Jacobianos, para cuantificar cambios morfológicos asociados al envejecimiento y a la progresión clínica en OASIS-3.
+\textbf{General:} extraer biomarcadores de cambio estructural cerebral desde resonancias T1 longitudinales de OASIS-3, mediante registro deformable y determinantes Jacobianos, y evaluar su relación con el perfil sistémico del cuerpo en sanos estables y conversores.
 
 \textbf{Específicos:}
 \begin{enumerate}
   \item Construir una cohorte longitudinal de OASIS-3 clasificada en sanos estables y conversores.
   \item Implementar un pipeline con ANTsPy, NiBabel, NumPy y Pandas para el análisis longitudinal de imágenes T1.
   \item Generar figuras que muestren los cambios estructurales locales en ambos grupos.
-  \item Definir biomarcadores derivados del Jacobiano y evaluar su capacidad para distinguir los grupos.
-  \item (Parte~II) Estudiar la covariación de estos biomarcadores con factores sistémicos mediante PLS.
+  \item Definir biomarcadores derivados del Jacobiano.
+  \item (Parte~II) Adaptar el análisis PLS de \citet{farahani2026} para estudiar la covariación de estos biomarcadores con variables sistémicas, por separado en sanos y conversores, y evaluar los scores por sexo.
 \end{enumerate}
 
 \subsection{Datos}

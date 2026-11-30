@@ -2,24 +2,23 @@
 
 \subsection{Métricas}
 \begin{itemize}
-  \item \textbf{Calidad del registro:} inversiones topológicas ($J\le 0$), rango de $J$ y porcentaje de tejido estable.
-  \item \textbf{Capacidad de discriminación (Parte~I):} diferencia entre sanos y conversores con U de Mann--Whitney y tamaño de efecto $r_{rb}$ ($r_{rb}>0$: mayor en conversores). Como referencia externa se usa el volumen hipocampal normalizado por volumen intracraneal de FreeSurfer (\texttt{Hippo\_norm}).
-  \item \textbf{Validez:} correlación de Spearman de cada biomarcador con \texttt{Hippo\_norm} y con los años de seguimiento.
-  \item \textbf{PLS (Parte~II):} covarianza explicada por LV, $p$ de permutación, correlación de scores $r$, $r_{CV}$ en validación cruzada con su $p$, e intervalos y BSR bootstrap.
+  \item \textbf{Calidad del registro (Parte~I):} inversiones topológicas ($J\le 0$), rango de $J$ y porcentaje de tejido estable.
+  \item \textbf{Biomarcadores por grupo (Parte~I):} U de Mann--Whitney y tamaño de efecto $r_{rb}$ ($r_{rb}>0$: mayor en conversores). Como referencia se usa el volumen hipocampal normalizado de FreeSurfer (\texttt{Hippo\_norm}).
+  \item \textbf{PLS (Parte~II), por grupo:} varianza explicada por variable latente (LV) y su $p$ de permutación (1000); correlación entre scores cerebrales y corporales (Pearson $r$ y Spearman $\rho$); cargas con IC 95\,\% bootstrap (estables si no cruzan 0); y comparación de scores entre mujeres y hombres (Mann--Whitney).
 \end{itemize}
-Los valores se generan con \texttt{estadistica\_biomarcadores.py} y \texttt{pls\_cohorte\_jacobianos.py}, que escriben tablas agregadas en \texttt{results/}.
+Los valores se generan con \texttt{estadistica\_biomarcadores.py} y \texttt{pls\_farahani\_por\_grupo.py}, que escriben tablas agregadas en \texttt{results/}.
 
-\subsection{Parte I: control de calidad}
-Los 29 Jacobianos fueron aprobados: no hubo inversiones topológicas, el mínimo de $J$ estuvo entre 0.10 y 0.48, y el máximo entre 1.96 y 14.94. La media de $J$ sobre el volumen con $J>0.1$ fue $1.0000$ en todos los sujetos. Este resultado se analiza en la Sección~\ref{sec:analisis}. Los sanos tuvieron en promedio $61.8\pm10.1$\,\% de vóxeles estables y los conversores $56.1\pm16.8$\,\% ($p=0.64$).
+\subsection{Parte I: extracción de biomarcadores cerebrales}
 
-\subsection{Parte I: biomarcadores}
+\paragraph{Control de calidad.} Los 29 Jacobianos fueron aprobados: sin inversiones topológicas, con mínimos de $J$ entre 0.10 y 0.48 y máximos entre 1.96 y 14.94. Los sanos tuvieron $61.8\pm10.1$\,\% de vóxeles estables y los conversores $56.1\pm16.8$\,\%.
+
+\paragraph{Biomarcadores por grupo.} Por sí solos, los biomarcadores Jacobianos no difirieron entre sanos y conversores (Tabla~\ref{tab:biomarcadores}, Figura~\ref{fig:violin}), mientras que el volumen hipocampal de FreeSurfer fue 23\,\% menor en los conversores. \texttt{Pct\_Atrofia\_J085} aumentó con los años de seguimiento ($\rho = 0.50$, $p = 0.006$): el biomarcador refleja el cambio acumulado entre las dos sesiones.
 
 \begin{table}[h]\centering
 \caption{Biomarcadores por grupo (media $\pm$ DE). U de Mann--Whitney bilateral.}\label{tab:biomarcadores}
 \small
 \begin{tabular}{lcccc}\toprule
 Variable & Sanos ($n=17$) & Conversores ($n=12$) & $p$ & $r_{rb}$ \\ \midrule
-\texttt{J\_hipocampo\_mediano} & $0.9996 \pm 0.0008$ & $0.9990 \pm 0.0023$ & 0.341 & $-0.22$ \\
 \texttt{Log\_J\_mediano} & $-0.0004 \pm 0.0008$ & $-0.0010 \pm 0.0023$ & 0.341 & $-0.22$ \\
 \texttt{Pct\_Atrofia\_J085} (\%) & $8.69 \pm 5.0$ & $10.72 \pm 7.6$ & 0.982 & $+0.01$ \\ \midrule
 \texttt{Hippo\_norm} (FreeSurfer, $\times 10^{3}$) & $5.50 \pm 0.70$ & $4.21 \pm 0.58$ & $<0.001$ & $-0.86$ \\
@@ -27,16 +26,13 @@ Años de seguimiento & $7.1 \pm 3.5$ & $5.0 \pm 3.4$ & 0.106 & $-0.36$ \\ \botto
 \end{tabular}
 \end{table}
 
-Ningún biomarcador Jacobiano difirió entre los grupos (Tabla~\ref{tab:biomarcadores}, Figura~\ref{fig:violin}). En cambio, el volumen hipocampal normalizado fue 23\,\% menor en los conversores, con un efecto grande. Los biomarcadores Jacobianos no se correlacionaron con \texttt{Hippo\_norm} ($|\rho|\le 0.09$, $p\ge 0.64$). \texttt{Pct\_Atrofia\_J085} sí se correlacionó con los años de seguimiento ($\rho = 0.50$, $p = 0.006$). \texttt{J\_hipocampo\_mediano} y \texttt{Log\_J\_mediano} tuvieron una correlación de rangos de 1.000: son la misma información en dos escalas.
-
 \begin{figure}[h]\centering
 \includegraphics[width=0.95\linewidth]{violinplot_jacobianos.png}
-\caption{Distribución de los tres biomarcadores Jacobianos en sanos estables y conversores, con el $p$ de Mann--Whitney.}
+\caption{Distribución de los biomarcadores Jacobianos en sanos estables y conversores, con el $p$ de Mann--Whitney. \texttt{J\_hipocampo\_mediano} y \texttt{Log\_J\_mediano} contienen la misma información (correlación de rangos = 1).}
 \label{fig:violin}
 \end{figure}
 
-\subsection{Parte I: visualización de los Jacobianos}
-La Figura~\ref{fig:comparativa} muestra los mapas Jacobianos de un sano y un conversor. En el conversor predominan regiones de contracción y expansión de mayor magnitud y extensión, entre ellas la expansión ventricular. La Figura~\ref{fig:longitudinal} superpone el log-Jacobiano a la T1 basal en ambos grupos. En los conversores se observa una expansión ventricular marcada (azul) junto con contracción del parénquima (rojo); en los sanos, los cambios son más difusos y de menor amplitud. Las figuras también muestran señal fuera del cerebro (cuero cabelludo y fondo), lo que motiva una de las limitaciones discutidas.
+\paragraph{Visualización.} La Figura~\ref{fig:comparativa} muestra los mapas Jacobianos de un sano y un conversor: en el conversor, las regiones de contracción y expansión son más extensas, incluida la expansión ventricular. La Figura~\ref{fig:longitudinal}, que cierra la Parte~I, superpone el log-Jacobiano a la T1 basal de una mujer y un hombre de cada grupo. En los conversores se ve una expansión ventricular marcada (azul) junto con contracción del parénquima (rojo); en los sanos, los cambios son más difusos y de menor amplitud.
 
 \begin{figure}[h]\centering
 \includegraphics[width=0.9\linewidth]{figura_comparativa_jacobiano_20v20.png}
@@ -51,23 +47,58 @@ La Figura~\ref{fig:comparativa} muestra los mapas Jacobianos de un sano y un con
 \label{fig:longitudinal}
 \end{figure}
 
-\subsection{Parte II: PLS cerebro--cuerpo (preliminar)}
+\subsection{Parte II: relación cerebro--cuerpo por grupo}
 
 \begin{table}[h]\centering
-\caption{Variables latentes del PLS ($n=29$; 1000 permutaciones y bootstraps; validación cruzada 80/20 $\times$ 100).}\label{tab:pls}
-\begin{tabular}{lccccc}\toprule
-LV & \% covarianza & $p_{perm}$ & $r$ scores & $r_{CV}$ & $p_{CV}$ \\ \midrule
-LV1 & 83.0 & 0.255 & 0.51 & 0.26 & 0.119 \\
-LV2 & 17.0 & 0.219 & 0.39 & $-0.05$ & 0.644 \\
-LV3 & 0.0 & 0.197 & 0.34 & $-0.29$ & 0.960 \\ \bottomrule
+\caption{PLS por grupo: variables latentes (1000 permutaciones y 1000 bootstraps).}\label{tab:pls}
+\small
+\begin{tabular}{llcccc}\toprule
+Grupo & LV & \% varianza & $p_{perm}$ & $r$ & $\rho$ \\ \midrule
+Sanos estables ($n=17$; 13 M, 4 H) & LV1 & 96.8 & 0.108 & 0.66 & 0.62 \\
+                                    & LV2 & 3.2 & 0.980 & 0.44 & 0.50 \\ \midrule
+Conversores ($n=12$; 5 M, 7 H)      & LV1 & 79.1 & 0.168 & 0.87 & 0.58 \\
+                                    & LV2 & 20.9 & 0.730 & 0.39 & 0.23 \\ \bottomrule
 \end{tabular}
 \end{table}
 
-Ninguna LV fue significativa (Tabla~\ref{tab:pls}). LV1 concentró el 83\,\% de la covarianza: \texttt{J\_hipocampo\_mediano} y \texttt{Log\_J\_mediano} cargaron $-0.53$ (BSR $-2.2$, cerca del umbral de estabilidad) y, del lado sistémico, la única carga estable fue la presión arterial media ($+0.38$, IC 95\,\% $[0.16, 0.60]$) (Figura~\ref{fig:pls}). En los scores, la mayoría de los sujetos se concentra en un rango estrecho del eje cerebral, sin separación entre sanos y conversores. LV3 explica 0\,\% porque dos de las tres variables de $X$ son redundantes.
+\begin{table}[h]\centering
+\caption{Cargas de la LV1 por grupo (IC 95\,\% bootstrap). En negrita, las cargas estables (el IC no cruza 0).}\label{tab:cargas}
+\small
+\begin{tabular}{llcc}\toprule
+Bloque & Variable & Sanos estables & Conversores \\ \midrule
+Cerebro ($X$) & \texttt{Log\_J\_mediano} & $\mathbf{+0.56}$ [0.31, 0.81] & $\mathbf{+0.68}$ [0.06, 0.91] \\
+              & \texttt{Pct\_Atrofia\_J085} & $\mathbf{-0.70}$ [$-0.85$, $-0.38$] & $+0.26$ [$-0.54$, 0.72] \\ \midrule
+Cuerpo ($Y$)  & Edad & $\mathbf{+0.44}$ [0.06, 0.81] & $+0.57$ [$-0.01$, 0.82] \\
+              & BMI & $+0.02$ [$-0.38$, 0.36] & $+0.35$ [$-0.52$, 0.71] \\
+              & Presión arterial media & $-0.39$ [$-0.81$, 0.17] & $\mathbf{-0.40}$ [$-0.77$, $-0.16$] \\
+              & APOE $\varepsilon 4$ & $-0.11$ [$-0.62$, 0.30] & $-0.06$ [$-0.39$, 0.35] \\
+              & Hipertensión & $-0.14$ [$-0.54$, 0.39] & $+0.18$ [$-0.53$, 0.56] \\
+              & Diabetes & $+0.22$ [$-0.03$, 0.46] & $+0.84$ [$-0.00$, 0.98] \\ \bottomrule
+\end{tabular}
+\end{table}
+
+Ninguna LV alcanzó significancia por permutación (Tabla~\ref{tab:pls}). La LV1 concentró la mayor parte de la covarianza en ambos grupos, pero con perfiles corporales distintos (Tabla~\ref{tab:cargas}, Figura~\ref{fig:cargas}):
+\begin{itemize}
+  \item \textbf{Sanos estables:} los biomarcadores cerebrales covariaron con la \textbf{edad} (+0.44, estable). Los sujetos de mayor edad mostraron menos contracción. Como se discute en la Sección~\ref{sec:analisis}, esto se explica porque en este grupo los mayores tuvieron seguimientos más cortos ($\rho = -0.50$, $p = 0.042$).
+  \item \textbf{Conversores:} el cambio cerebral covarió con la \textbf{presión arterial media} ($-0.40$, estable): a mayor presión, menor $\log J$, es decir, más contracción. La edad y la diabetes tuvieron cargas altas pero no estables (la diabetes con un solo caso en el grupo).
+\end{itemize}
+
+Como referencia, un PLS previo con los 29 sujetos juntos (sin separar por grupo y con los tres biomarcadores) tampoco fue significativo (LV1: 83\,\% de covarianza, $p = 0.255$), y la presión arterial media fue también su única carga corporal estable ($+0.38$); se conserva en el repositorio (\texttt{pls\_todos\_los\_sujetos/}).
+
+Dentro de cada grupo, los scores cerebrales y corporales no difirieron entre mujeres y hombres (Figura~\ref{fig:scores}; sanos: $p = 0.96$ cerebro y $p = 0.48$ cuerpo; conversores: $p = 0.53$ y $p = 1.00$). En los conversores, la correlación de Pearson ($r = 0.87$) depende de un sujeto alejado del resto; la de Spearman ($\rho = 0.58$) es más representativa.
 
 \begin{figure}[h]\centering
-\includegraphics[width=\linewidth]{LV1_cargas.png}\\[2mm]
-\includegraphics[width=0.6\linewidth]{LV1_scores.png}
-\caption{LV1 del PLS. Arriba: cargas cerebrales y sistémicas con IC 95\,\% bootstrap (oscuro: estable). Abajo: scores; triángulo = sano estable, cuadrado = conversor; color = edad.}
-\label{fig:pls}
+\includegraphics[width=\linewidth]{Sano_Estable/LV1_scores_por_sexo.png}\\[2mm]
+\includegraphics[width=\linewidth]{Progresion_CDR3/LV1_scores_por_sexo.png}
+\caption{Scores de la LV1 en sanos estables (arriba) y conversores (abajo). Izquierda: score cerebral vs.\ score corporal, coloreado por sexo. Centro y derecha: comparación de los scores entre mujeres y hombres (Mann--Whitney).}
+\label{fig:scores}
+\end{figure}
+
+\begin{figure}[h]\centering
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{Sano_Estable/LV1_cargas_cuerpo.png}\caption{Sanos: cuerpo}\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{Progresion_CDR3/LV1_cargas_cuerpo.png}\caption{Conversores: cuerpo}\end{subfigure}\\[1mm]
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{Sano_Estable/LV1_cargas_cerebro.png}\caption{Sanos: cerebro}\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{Progresion_CDR3/LV1_cargas_cerebro.png}\caption{Conversores: cerebro}\end{subfigure}
+\caption{Cargas de la LV1 por grupo con IC 95\,\% bootstrap. Rojo con borde negro: carga estable (el IC no cruza 0); gris: no estable. En estas figuras el rojo indica estabilidad, no contracción.}
+\label{fig:cargas}
 \end{figure}

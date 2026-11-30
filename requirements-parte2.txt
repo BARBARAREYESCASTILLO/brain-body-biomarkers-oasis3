@@ -1,9 +1,16 @@
-# Parte II – entorno .venv (Python 3.14.6). Versiones leídas del entorno original.
-pyls==0.1.6
-numpy==2.5.4
-pandas==3.0.6
-scipy==1.18.1
-statsmodels==0.15.0
-matplotlib==3.11.2
+# Parte II – probado con Python 3.13.
+# pyls (netneurolab) NO está en PyPI con ese nombre: clonar https://github.com/netneurolab/pypyls
+# y agregar la carpeta al PYTHONPATH (su setup.py no compila con Python >= 3.12).
+numpy>=2.0
+pandas
+scipy
+matplotlib
+seaborn
+scikit-learn      # dependencia de pyls
+h5py              # dependencia de pyls
+tqdm              # dependencia de pyls
+setuptools<80     # pyls usa pkg_resources
 openpyxl
-scikit-posthocs  # TODO: versión (usado por analisis_LV1_grupos.py, no encontrado en .venv)
+# Solo para los scripts archivados en exploratorio_previo/:
+statsmodels
+scikit-posthocs

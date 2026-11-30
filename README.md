@@ -10,20 +10,20 @@ Bárbara Paulina Reyes Castillo · Ingeniería Civil Biomédica, Universidad de 
 
 ## Descripción
 
-El proyecto evalúa si biomarcadores derivados del **registro deformable longitudinal** de resonancias T1 (OASIS-3) cuantifican el cambio estructural cerebral en una cohorte de **sanos estables** (CDR 0 en todas las visitas) y **conversores** (CDR 0 al inicio que sube a ≠ 0).
+**Mensaje central: mirar solo el cerebro no basta.** La Parte I extrae biomarcadores de cambio estructural cerebral desde resonancias T1 longitudinales (OASIS-3), y la Parte II los evalúa junto con el perfil sistémico del cuerpo, usando el PLS cerebro–cuerpo de Farahani et al. (2026). La cohorte tiene **sanos estables** (CDR 0 en todas las visitas) y **conversores** (CDR 0 al inicio que sube a ≠ 0).
 
-| Parte | Contenido | Estado |
-|---|---|---|
-| **I** | Cohorte 40 → 29 sujetos · registro SyN (ANTsPy) · determinante Jacobiano · 3 biomarcadores (`J_hipocampo_mediano`, `Log_J_mediano`, `Pct_Atrofia_J085`) · QC · figuras longitudinales | ✅ Completada |
-| **II** | PLS cerebro–cuerpo: X = 3 biomarcadores Jacobianos, Y = edad, BMI, MAP, APOE4, hipertensión, diabetes (N = 29) | 🚧 En desarrollo (resultados preliminares) |
+| Parte | Contenido |
+|---|---|
+| **I** | Cohorte 40 → 29 sujetos · registro SyN (ANTsPy) · determinante Jacobiano · biomarcadores (`Log_J_mediano`, `Pct_Atrofia_J085`) · QC · figuras longitudinales por sexo |
+| **II** | PLS cerebro–cuerpo adaptado del código de Farahani, **un modelo por grupo** (sanos n = 17, conversores n = 12), con scores evaluados por sexo. X = biomarcadores Jacobianos; Y = edad, BMI, MAP, APOE4, hipertensión, diabetes |
 
-**Resultados principales:** los 29 Jacobianos pasan el QC (0 inversiones). Los biomarcadores globales no separan los grupos (p ≥ 0.34), mientras que el volumen hipocampal de FreeSurfer sí lo hace (p < 0.001). `Pct_Atrofia_J085` aumenta con los años de seguimiento (ρ = 0.50, p = 0.006). El PLS no muestra covariación significativa (LV1 p = 0.26). Detalle y discusión en el informe.
+**Resultados principales:** los 29 Jacobianos pasan el QC (0 inversiones). Por sí solos, los biomarcadores cerebrales no separan los grupos (p ≥ 0.34). Al sumar el cuerpo, cada grupo muestra un patrón distinto: en los conversores el cambio cerebral covaría con la **presión arterial media** (carga −0.40, estable) y en los sanos con la **edad** y el tiempo de seguimiento. Ninguna variable latente es significativa por permutación (p ≥ 0.11) y los scores no difieren entre sexos (muestras pequeñas). Detalle y discusión en el informe.
 
 Convención de colores en las figuras de Jacobianos: 🔴 rojo = contracción · 🔵 azul = expansión.
 
 ## Requisitos
 
-- Python **3.12** para la Parte I (ANTsPy no publica paquetes para 3.14) y Python **3.12–3.14** para la Parte II.
+- Python **3.12** para la Parte I (ANTsPy no publica paquetes para 3.14) y Python **3.13** para la Parte II.
 - Windows, Linux o macOS. El registro de un sujeto tarda ~1.3 min en un computador personal.
 - Para compilar el informe: [Tectonic](https://tectonic-typesetting.github.io) o cualquier distribución LaTeX (también Overleaf).
 
@@ -42,6 +42,8 @@ pip install -r requirements-parte1.txt
 python -m venv .venv
 .venv\Scripts\activate
 pip install -r requirements-parte2.txt
+git clone https://github.com/netneurolab/pypyls.git ../pypyls   # pyls de Farahani (no está en PyPI)
+set PYTHONPATH=..\pypyls                                        # Linux/macOS: export PYTHONPATH=../pypyls
 ```
 
 ## Datos (no incluidos)
@@ -70,7 +72,8 @@ El repositorio **no contiene datos**: OASIS-3 exige un acuerdo de uso y no permi
 | Paso | Comando | Salida |
 |---|---|---|
 | 1. Variables sistémicas | `python build_dataset_PLS_maestro.py` | `dataset_PLS_maestro.csv` (local, no versionado) |
-| 2. PLS + scores | `python pls_cohorte_jacobianos.py` | `results/parte2_pls_en_desarrollo/cohorte_jacobianos/` |
+| 2. PLS por grupo + scores por sexo (Farahani) | `python pls_farahani_por_grupo.py` | `results/parte2_pls_en_desarrollo/pls_por_grupo/` |
+| (referencia) PLS con todos los sujetos juntos | `python pls_todos_los_sujetos/pls_cohorte_jacobianos.py` | `results/parte2_pls_en_desarrollo/pls_todos_los_sujetos/` |
 
 Los resultados de los pasos 5 (Parte I) y 2 (Parte II) se pueden reproducir directamente con los CSV de entrada. El paso 2 de la Parte I está implementado para un sujeto: el script por lotes original no se conservó (ver *Limitaciones* en el informe).
 
@@ -89,7 +92,8 @@ tectonic -X compile main.tex        # genera main.pdf
 ├── notebooks/                         selección de cohorte y prototipo SyN
 ├── scripts/
 │   ├── parte1_jacobianos/             QC, biomarcadores, estadística, figuras
-│   └── parte2_pls_en_desarrollo/      variables sistémicas y PLS (exploratorio_previo/: diseño descartado)
+│   └── parte2_pls_en_desarrollo/      variables sistémicas, PLS por grupo (vigente), pls_todos_los_sujetos/ (referencia),
+│                                      exploratorio_previo/ (diseño CN/MCI descartado)
 ├── results/                           figuras y tablas agregadas (sin datos por sujeto)
 ├── docs/                              pipeline, matemáticas, cronología, inventarios, guía de defensa
 └── informe/                           LaTeX (main.tex, secciones/, referencias.bib) y main.pdf
