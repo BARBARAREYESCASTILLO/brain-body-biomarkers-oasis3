@@ -1,0 +1,30 @@
+\section{Fundamentos}
+
+\subsection{Corrección de inhomogeneidad N4}
+La intensidad observada se modela como $v(\mathbf{x}) = u(\mathbf{x})\,f(\mathbf{x}) + n(\mathbf{x})$, con $u$ la imagen verdadera, $f$ un campo de sesgo suave y $n$ ruido. En escala logarítmica el sesgo es aditivo, $\log v = \log u + \log f$, y N4 lo estima en forma iterativa con B-splines multirresolución \citep{tustison2010}.
+
+\subsection{Registro deformable simétrico (SyN)}
+Se busca una transformación $\phi(\mathbf{x}) = \mathbf{x} + \mathbf{u}(\mathbf{x})$ que alinee la imagen de seguimiento $J$ con la basal $I$. SyN \citep{avants2008} busca un difeomorfismo (suave, invertible y sin plegamientos) deformando ambas imágenes hacia un punto medio:
+\begin{equation}
+E(\phi_1,\phi_2) = \int_0^{1/2} \left( \|L\mathbf{v}_1\|^2 + \|L\mathbf{v}_2\|^2 \right) dt + \int_\Omega \Pi\!\left(I\circ\phi_1(\tfrac12),\, J\circ\phi_2(\tfrac12)\right) d\Omega,
+\end{equation}
+donde $\mathbf{v}_i$ son campos de velocidad, $L$ un operador de suavidad y $\Pi$ una métrica de disimilitud. SyN es uno de los algoritmos con mejor desempeño en evaluaciones comparativas de registro cerebral \citep{klein2009}.
+
+\subsection{Determinante Jacobiano y log-Jacobiano}
+El cambio de volumen local se obtiene del determinante de la matriz Jacobiana del campo:
+\begin{equation}
+J(\mathbf{x}) = \det\big(\nabla\phi(\mathbf{x})\big) = \det\big(\mathbf{I} + \nabla\mathbf{u}(\mathbf{x})\big) \approx \frac{\text{volumen final}}{\text{volumen inicial}}.
+\end{equation}
+$J>1$ indica expansión (por ejemplo, ventrículos), $J=1$ ausencia de cambio, $0<J<1$ contracción (atrofia) y $J \le 0$ un plegamiento no físico. El logaritmo $\ell(\mathbf{x}) = \log J(\mathbf{x})$ hace simétricas la expansión y la contracción ($\log 2 = -\log 0.5$), por lo que es la escala habitual en morfometría basada en tensores \citep{ashburner2000,hua2008}.
+
+\subsection{Partial Least Squares de correlación}
+Dadas dos matrices estandarizadas (z-score) $X \in \mathbb{R}^{n\times p}$ (cerebro) e $Y \in \mathbb{R}^{n\times q}$ (cuerpo), PLS de correlación \citep{mcintosh2004,krishnan2011} descompone la matriz de correlación cruzada:
+\begin{equation}
+R = \frac{1}{n-1}X^\top Y = U S V^\top .
+\end{equation}
+Cada par de vectores singulares $(\mathbf{u}_k, \mathbf{v}_k)$ define una \emph{variable latente} (LV) que maximiza la covarianza entre una combinación de variables cerebrales y una de variables corporales. La covarianza explicada es $s_k^2/\sum_j s_j^2$; los scores de cada sujeto son $\mathbf{t}_k = X\mathbf{u}_k$ (cerebro) y $\mathbf{w}_k = Y\mathbf{v}_k$ (cuerpo); y las cargas (\emph{loadings}) son las correlaciones de cada variable con el score del bloque opuesto. Intercambiar $X$ e $Y$ solo transpone $R$, por lo que no cambia las LV.
+
+\paragraph{Inferencia.} La \emph{permutación} desordena las filas de $X$, rompiendo la correspondencia entre sujetos, y estima $p_k = (1 + \#\{s_k^{*} \ge s_k\})/(1 + B)$. El \emph{bootstrap} remuestrea sujetos con reemplazo y alinea cada solución con la original mediante rotación de Procrustes; con esas réplicas se obtienen intervalos de confianza por percentiles y el \emph{bootstrap ratio} $\mathrm{BSR} = \text{peso}/\mathrm{SE}_{boot}$, considerado estable si $|\mathrm{BSR}| > 2.58$. La \emph{validación cruzada} ajusta el modelo en el 80\,\% de los sujetos y mide la correlación de scores en el 20\,\% restante.
+
+\subsection{Comparación de grupos}
+Por el tamaño muestral y la asimetría de las distribuciones se usa la prueba U de Mann--Whitney bilateral, con la correlación biserial de rangos $r_{rb} = 1 - 2U/(n_1 n_2)$ como tamaño de efecto, y la correlación de Spearman $\rho$ para asociaciones.

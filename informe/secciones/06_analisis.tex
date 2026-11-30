@@ -1,0 +1,30 @@
+\section{Análisis crítico}\label{sec:analisis}
+
+\subsection{¿Por qué los biomarcadores Jacobianos no separaron los grupos?}
+Las figuras muestran cambios evidentes en los conversores, pero los biomarcadores escalares no los capturan. El análisis apunta a tres causas metodológicas, verificables con los propios datos:
+
+\begin{enumerate}
+  \item \textbf{Dilución por el fondo.} La media de $J$ fue exactamente 1.0000 en los 29 sujetos. Es lo que se espera cuando el promedio se toma sobre todo el campo de visión: una deformación suave que contrae una región expande otra, y el volumen total se conserva. La condición $J>0.1$ no es una máscara cerebral: incluye fondo y cuero cabelludo, donde $J \approx 1$. Por eso las medianas quedan en $0.999$--$1.000$, con variaciones del orden de $10^{-3}$, y la señal del parénquima se diluye. Las figuras confirman señal Jacobiana fuera del cerebro.
+  \item \textbf{Intervalo de seguimiento como confusor.} \texttt{Pct\_Atrofia\_J085} se asoció con los años entre sesiones ($\rho=0.50$, $p=0.006$): el biomarcador sí capta cambio acumulado. Pero los sanos tuvieron intervalos más largos ($7.1$ vs.\ $5.0$ años). Un sano seguido 15 años puede acumular tanta atrofia como un conversor seguido 2, y la comparación cruda enmascara la diferencia de \emph{velocidad}.
+  \item \textbf{Resumen global.} Un único número para todo el volumen mezcla regiones que se contraen (parénquima) con regiones que se expanden (ventrículos, surcos). En Alzheimer, la atrofia se concentra en el lóbulo temporal medial \citep{rajah2009}. Un resumen global sin máscara regional pierde especificidad.
+\end{enumerate}
+
+\subsection{Comparación con otros métodos}
+\textbf{FreeSurfer (volumetría transversal).} En la misma cohorte, \texttt{Hippo\_norm} separó los grupos con un efecto grande ($r_{rb}=-0.86$) y no se correlacionó con los biomarcadores Jacobianos. La volumetría segmenta una estructura específica (el hipocampo) y refleja el estado acumulado de toda la vida, incluida la selección de los conversores por deterioro clínico. Los biomarcadores Jacobianos, en cambio, miden solo el cambio entre dos sesiones y sin especificidad regional.
+
+\textbf{Morfometría basada en tensores (TBM).} En la literatura, el Jacobiano sí discrimina sanos, MCI y Alzheimer \citep{hua2008}. Pero allí se calcula en un espacio común y se resume en regiones de interés (por ejemplo, el lóbulo temporal) o se analiza vóxel a vóxel con cientos de sujetos. Las diferencias con este trabajo (resumen global, espacio nativo, $n=29$) explican la menor sensibilidad. No es que el Jacobiano carezca de información: falta especificidad espacial en su resumen.
+
+\subsection{Parte II}
+El PLS no encontró covariación significativa entre los biomarcadores Jacobianos y el perfil sistémico. Es coherente con la Parte~I: si los biomarcadores varían poco entre sujetos (efecto de dilución), su covarianza con cualquier otra variable queda limitada. La asociación con la presión arterial media es la única estable, y aunque es biológicamente plausible (la carga vascular se asocia a daño de sustancia blanca), no debe interpretarse sin significancia global. La redundancia entre la mediana de $J$ y la de $\log J$ duplica el peso de una misma medida y deja una LV vacía. A diferencia de \citet{farahani2026}, que usa cientos de regiones y miles de sujetos, este análisis tiene 3 variables cerebrales y 29 sujetos, lo que reduce mucho la potencia estadística.
+
+\subsection{Limitaciones}\label{sec:limitaciones}
+\begin{itemize}
+  \item \textbf{Trazabilidad:} el script por lotes que ejecutó N4, SyN y el cálculo de los 29 Jacobianos no se conservó; el repositorio incluye el prototipo de un sujeto y todo el procesamiento posterior.
+  \item \textbf{Muestra:} 29 sujetos, desbalanceados por grupo y por sexo, con mayor pérdida de conversores (40\,\%) que de sanos (15\,\%).
+  \item \textbf{Biomarcadores:} sin máscara cerebral ni hipocampal; \texttt{J\_hipocampo\_mediano} es una medida global pese a su nombre.
+  \item \textbf{Temporalidad:} biomarcadores no anualizados; las variables sistémicas se tomaron de la visita más cercana a la primera sesión FreeSurfer, que puede no coincidir con la sesión basal.
+  \item \textbf{Diseño observacional} y de dos puntos temporales: no permite inferir causalidad ni trayectorias.
+\end{itemize}
+
+\subsection{Aporte propio}
+Más allá de implementar el pipeline, el análisis identificó con evidencia cuantitativa por qué los biomarcadores no discriminaron: la media de $J$ igual a 1 delata la dilución por el fondo, la correlación con el intervalo de seguimiento muestra el confusor temporal, y la correlación de rangos igual a 1 revela la redundancia entre biomarcadores. Cada hallazgo se traduce en una corrección concreta para la siguiente iteración.

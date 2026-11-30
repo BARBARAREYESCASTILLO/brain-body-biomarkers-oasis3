@@ -1,0 +1,47 @@
+\section{Introducción}
+
+\subsection{Problema}
+El envejecimiento cerebral se asocia a cambios estructurales progresivos. Las cortezas sensoriales primarias son relativamente estables, mientras que las cortezas de asociación y las estructuras del lóbulo temporal medial, en especial la formación hipocampal, presentan una atrofia que se acelera en la progresión hacia la enfermedad de Alzheimer \citep{rajah2009}. Tradicionalmente estos cambios se cuantifican con biomarcadores volumétricos derivados de segmentación, como el volumen hipocampal o el grosor cortical \citep{fischl2012,schwarz2016}. Estas medidas resumen una estructura tridimensional en un solo valor transversal y no describen directamente \emph{cómo} se deformó el tejido entre dos momentos.
+
+El registro deformable longitudinal ofrece una alternativa: al alinear la resonancia de seguimiento de un sujeto con su resonancia basal, el campo de deformación codifica dónde el tejido se contrajo o se expandió. El determinante Jacobiano de ese campo es una medida local de cambio de volumen, que se ha usado para detectar cambios volumétricos en tumores \citep{maralani2017} y, en morfometría basada en tensores, como biomarcador de Alzheimer \citep{hua2008}.
+
+\textbf{Pregunta de investigación:} ¿es posible usar biomarcadores derivados del Jacobiano de un registro deformable longitudinal para cuantificar los cambios morfológicos asociados a la progresión clínica, y distinguirlos de los observados en el envejecimiento normal?
+
+\subsection{Evolución del proyecto}
+La propuesta inicial buscaba \emph{localizar espacialmente} la atrofia temprana comparando mapas Jacobianos entre sujetos. Al implementarla se observó que cada Jacobiano queda en el espacio nativo de su sujeto, con geometrías distintas (tamaño de matriz, orientación, campo de visión), por lo que la comparación vóxel a vóxel no era directa. En la entrega parcial (15-10-2026) el problema se reformuló hacia \emph{biomarcadores Jacobianos individuales}, que luego pudieran integrarse con variables clínicas y sistémicas. Este informe completa esa línea (Parte~I) y presenta la integración cerebro--cuerpo (Parte~II), que sigue en desarrollo.
+
+\subsection{Objetivos}
+\textbf{General:} desarrollar e implementar una metodología de procesamiento de resonancia magnética estructural longitudinal, basada en registro deformable y determinantes Jacobianos, para cuantificar cambios morfológicos asociados al envejecimiento y a la progresión clínica en OASIS-3.
+
+\textbf{Específicos:}
+\begin{enumerate}
+  \item Construir una cohorte longitudinal de OASIS-3 clasificada en sanos estables y conversores.
+  \item Implementar un pipeline con ANTsPy, NiBabel, NumPy y Pandas para el análisis longitudinal de imágenes T1.
+  \item Generar figuras que muestren los cambios estructurales locales en ambos grupos.
+  \item Definir biomarcadores derivados del Jacobiano y evaluar su capacidad para distinguir los grupos.
+  \item (Parte~II) Estudiar la covariación de estos biomarcadores con factores sistémicos mediante PLS.
+\end{enumerate}
+
+\subsection{Datos}
+Se usó OASIS-3 \citep{lamontagne2019}, una base longitudinal del Knight ADRC con más de 1000 participantes, que incluye resonancias T1w en varias sesiones, evaluaciones clínicas y cognitivas, y salidas de FreeSurfer \citep{oasisdict}. El estado clínico se define con la Clinical Dementia Rating (CDR) \citep{morris1993}, donde 0 corresponde a cognición normal y 0.5, 1, 2 y 3 a deterioro creciente, complementada con el Mini-Mental State Examination (MMSE) \citep{folstein1975}.
+
+\paragraph{Selección de la cohorte.} A partir de la tabla de visitas clínicas (CDR y MMSE por sujeto) se seleccionaron dos grupos de 20 sujetos:
+\begin{itemize}
+  \item \textbf{Sanos estables:} CDR mínimo y máximo iguales a 0 en todas las visitas y MMSE mínimo igual a 30. Se ordenaron por MMSE promedio y número de visitas.
+  \item \textbf{Conversores:} CDR inicial 0, CDR final $\geq 1$, MMSE inicial $\geq 29$ y MMSE final $< 25$. Se ordenaron por caída del MMSE, aumento del CDR y número de visitas.
+\end{itemize}
+Para cada sujeto se eligió una sesión T1w basal y una de seguimiento. Once sujetos se perdieron por imágenes faltantes, inconsistencias de carpetas o fallas del procesamiento, y la cohorte final quedó en 29 (Tabla~\ref{tab:cohorte}). La pérdida fue mayor en los conversores (8 de 20) que en los sanos (3 de 20).
+
+\begin{table}[h]\centering
+\caption{Cohorte final.}\label{tab:cohorte}
+\small
+\begin{tabular}{lccccc}\toprule
+Grupo & Seleccionados & Procesados & M / H & CDR basal $\to$ seg. & Seguimiento (años) \\ \midrule
+Sanos estables & 20 & 17 & 13 / 4 & 0 $\to$ 0 & $7.1 \pm 3.5$ \\
+Conversores    & 20 & 12 & 5 / 7  & 0 $\to$ 3 & $5.0 \pm 3.4$ \\ \midrule
+Total          & 40 & 29 & 18 / 11 & & \\ \bottomrule
+\end{tabular}\\[1mm]
+{\footnotesize M / H: mujeres / hombres. Seguimiento: media $\pm$ DE.}
+\end{table}
+
+\paragraph{Variables sistémicas (Parte II).} Edad, índice de masa corporal (BMI), presión arterial media (MAP), portación de APOE~$\varepsilon 4$, hipertensión y diabetes, obtenidas de las tablas clínicas UDS y demográficas de OASIS-3. Los datos no se incluyen en el repositorio porque su uso está sujeto a un acuerdo de uso de datos.

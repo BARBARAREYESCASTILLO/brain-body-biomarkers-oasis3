@@ -1,123 +1,104 @@
 # brain-body-biomarkers-oasis3
 
-**Integración de Biomarcadores Estructurales, Cognitivos y Derivados de Determinantes Jacobianos para el Estudio Longitudinal del Envejecimiento Cerebral**
+**Integración de Biomarcadores Estructurales y Derivados de Determinantes Jacobianos para el Estudio Longitudinal del Envejecimiento Cerebral**
 
-Procesamiento de imágenes T1 de OASIS-3 para evaluar atrofia cerebral en sujetos sanos y con deterioro cognitivo.
+Bárbara Paulina Reyes Castillo · *carrera: pendiente* · BME423 – Procesamiento Digital de Imágenes Médicas
 
-Autora: Bárbara Paulina Reyes Castillo · Magíster · Procesamiento Digital de Imágenes Médicas
+📄 **Informe:** [`informe/main.pdf`](informe/main.pdf) · 🎥 **Presentación grabada:** *enlace pendiente*
 
 ---
 
-## Estado del proyecto
+## Descripción
+
+El proyecto evalúa si biomarcadores derivados del **registro deformable longitudinal** de resonancias T1 (OASIS-3) cuantifican el cambio estructural cerebral en una cohorte de **sanos estables** (CDR 0 en todas las visitas) y **conversores** (CDR 0 al inicio que sube a ≠ 0).
 
 | Parte | Contenido | Estado |
 |---|---|---|
-| **Parte I** | Procesamiento longitudinal de T1: cohorte, registro SyN, Jacobianos, biomarcadores, figuras | ✅ **Completada** (con pendientes de trazabilidad, ver abajo) |
-| **Parte II** | Análisis Brain-Body mediante PLS | 🚧 **Trabajo en desarrollo**: experimentos exploratorios, sin resultados definitivos |
+| **I** | Cohorte 40 → 29 sujetos · registro SyN (ANTsPy) · determinante Jacobiano · 3 biomarcadores (`J_hipocampo_mediano`, `Log_J_mediano`, `Pct_Atrofia_J085`) · QC · figuras longitudinales | ✅ Completada |
+| **II** | PLS cerebro–cuerpo: X = 3 biomarcadores Jacobianos, Y = edad, BMI, MAP, APOE4, hipertensión, diabetes (N = 29) | 🚧 En desarrollo (resultados preliminares) |
 
-La Parte II **no está terminada**. Sus scripts y figuras son exploratorios y no deben citarse como resultados finales.
+**Resultados principales:** los 29 Jacobianos pasan el QC (0 inversiones). Los biomarcadores globales no separan los grupos (p ≥ 0.34), mientras que el volumen hipocampal de FreeSurfer sí lo hace (p < 0.001). `Pct_Atrofia_J085` aumenta con los años de seguimiento (ρ = 0.50, p = 0.006). El PLS no muestra covariación significativa (LV1 p = 0.26). Detalle y discusión en el informe.
 
----
+Convención de colores en las figuras de Jacobianos: 🔴 rojo = contracción · 🔵 azul = expansión.
 
-## Parte I – Jacobianos longitudinales (completada)
+## Requisitos
 
-```
-T1 basal + T1 seguimiento
-   → [N4: declarado en la primera entrega, sin código que lo respalde]
-   → Registro SyN (ANTsPy; fixed = basal, moving = seguimiento)
-   → Campo de deformación (fwdtransforms[0])
-   → Determinante Jacobiano J(x)
-   → log J(x)
-   → Biomarcadores: J_hipocampo_mediano, Log_J_mediano, Pct_Atrofia_J085
-   → Figuras (mapas, casos representativos, longitudinales)
-```
+- Python **3.12** para la Parte I (ANTsPy no publica paquetes para 3.14) y Python **3.12–3.14** para la Parte II.
+- Windows, Linux o macOS. El registro de un sujeto tarda ~1.3 min en un computador personal.
+- Para compilar el informe: [Tectonic](https://tectonic-typesetting.github.io) o cualquier distribución LaTeX (también Overleaf).
 
-- **Cohorte:** 40 sujetos seleccionados (20 Sano_Estable + 20 Progresion_CDR3) → **29 procesados con éxito (17 Sano_Estable, 12 Progresion_CDR3)**.
-- **Convención de colores en las figuras de Jacobianos:** 🔴 rojo = contracción · 🔵 azul = expansión.
-- Detalle completo y verificado: [`docs/parte1/pipeline_jacobianos.md`](docs/parte1/pipeline_jacobianos.md).
-
-**Pendientes de trazabilidad (Parte I):**
-- TODO: el script por lotes ("script del Día 2") que generó los 29 Jacobianos no está en el respaldo del proyecto. Solo existe el prototipo de un sujeto ([`notebooks/01_prototipo_syn_jacobiano_OAS30001.ipynb`](notebooks/01_prototipo_syn_jacobiano_OAS30001.ipynb)).
-- TODO: no hay código que confirme la corrección N4.
-- TODO: `J_hipocampo_mediano` se calcula sobre todo el volumen con J > 0.1, **sin máscara de hipocampo**. Renombrar o recalcular con máscara.
-
-## Parte II – Trabajo en desarrollo
-
-Análisis Brain-Body con PLS conductual (`pyls.behavioral_pls`), inspirado en Farahani et al. (2026).
-
-| Caso | X (sistémicas) | Y (cerebrales) |
-|---|---|---|
-| Caso 1 | BMI, MAP, APOE4_carrier | Hippo_norm, Centiloid |
-| Caso 2 | BMI, MAP, APOE4_carrier, Hypertension, Diabetes | Hippo_norm, Centiloid |
-
-Subgrupos: CN-Female, CN-Male, MCI-Female, MCI-Male. Dementia excluido por bajo tamaño muestral.
-
-Detalle: [`docs/parte2_en_desarrollo.md`](docs/parte2_en_desarrollo.md).
-
-**PENDIENTE:**
-- [ ] Validación final de biomarcadores
-- [ ] Integración definitiva Brain-Body
-- [ ] Análisis con Jacobianos dentro del PLS
-- [ ] Optimización de variables cerebrales
-
----
-
-## Estructura del repositorio
-
-```
-brain-body-biomarkers-oasis3/
-├── README.md
-├── requirements-parte1.txt          # entorno .venv_ants (Python 3.12, ANTsPy)
-├── requirements-parte2.txt          # entorno .venv (Python 3.14, pyls)
-├── config/rutas_esperadas.md        # carpetas y archivos que esperan los scripts
-├── scripts/
-│   ├── parte1_jacobianos/           # QC, biomarcadores, figuras
-│   └── parte2_pls_en_desarrollo/    # dataset y PLS exploratorios
-├── notebooks/
-│   ├── 00_seleccion_cohorte_mejores_peores.ipynb
-│   └── 01_prototipo_syn_jacobiano_OAS30001.ipynb
-├── results/
-│   ├── parte1_jacobianos/figuras/
-│   └── parte2_pls_en_desarrollo/figuras/   # PRELIMINARES
-├── docs/
-│   ├── parte1/pipeline_jacobianos.md
-│   ├── parte2_en_desarrollo.md
-│   ├── inventarios.md               # datasets, biomarcadores, figuras
-│   ├── cronologia_tecnica.md
-│   ├── matematicas.md
-│   └── defensa_oral.md
-└── informe/                         # LaTeX (main.tex + capítulos)
-```
-
-## Datos
-
-Este repositorio **no contiene datos**: ni imágenes, ni Jacobianos, ni tablas por sujeto. OASIS-3 requiere un acuerdo de uso de datos y no permite redistribuirlos. Los datos se obtienen en https://www.oasis-brains.org y se ubican según [`config/rutas_esperadas.md`](config/rutas_esperadas.md).
-
-Las figuras no muestran IDs ni datos clínicos por sujeto. Algunos scripts sí contienen IDs OASIS de los sujetos representativos (para seleccionarlos), por lo que el repositorio debe mantenerse **privado**.
-
-## Reproducción
+## Instalación
 
 ```bash
-# Parte I (Python 3.12)
-python -m venv .venv_ants && .venv_ants\Scripts\activate
+git clone https://github.com/BARBARAREYESCASTILLO/brain-body-biomarkers-oasis3.git
+cd brain-body-biomarkers-oasis3
+
+# Parte I
+python -m venv .venv_ants
+.venv_ants\Scripts\activate          # Linux/macOS: source .venv_ants/bin/activate
 pip install -r requirements-parte1.txt
 
-# Parte II (Python 3.14)
-python -m venv .venv && .venv\Scripts\activate
+# Parte II
+python -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements-parte2.txt
 ```
 
-Los scripts usan rutas absolutas (`C:\Barbara_Reyes\...`). Ajustarlas según `config/rutas_esperadas.md`. TODO: centralizar las rutas en un archivo de configuración.
+## Datos (no incluidos)
 
-Orden de ejecución: [`docs/parte1/pipeline_jacobianos.md`](docs/parte1/pipeline_jacobianos.md) y [`docs/parte2_en_desarrollo.md`](docs/parte2_en_desarrollo.md).
+El repositorio **no contiene datos**: OASIS-3 exige un acuerdo de uso y no permite redistribuirlos.
+
+1. Solicitar acceso en https://www.oasis-brains.org y aceptar el *Data Use Agreement*.
+2. Descargar las sesiones T1w de los sujetos de la cohorte y las tablas clínicas (UDSb4: CDR/MMSE; UDSb1; UDSa5; demografía; FreeSurfer; Centiloid). Los scripts oficiales de descarga están en https://github.com/NrgXnat/oasis-scripts.
+3. Ubicar los archivos según [`config/rutas_esperadas.md`](config/rutas_esperadas.md) y ajustar la constante `BASE` de cada script.
+
+## Ejecución y reproducción
+
+**Parte I** (`scripts/parte1_jacobianos/`):
+
+| Paso | Comando / archivo | Salida |
+|---|---|---|
+| 1. Selección de la cohorte | `notebooks/00_seleccion_cohorte_mejores_peores.ipynb` | 20 sanos + 20 conversores |
+| 2. Registro SyN y Jacobiano | `notebooks/01_prototipo_syn_jacobiano_OAS30001.ipynb` (un sujeto) | `<ID>_<Grupo>_Jacobiano.nii.gz` |
+| 3. Control de calidad | `python calibracion.py` · `python diagnostico_jacobianos.py` | `qc_jacobianos_20v20.csv` |
+| 4. Biomarcadores | `python log_jacobiano.py` | `results/parte1_jacobianos/figuras/violinplot_jacobianos.png` |
+| 5. Estadística | `python estadistica_biomarcadores.py` | `results/parte1_jacobianos/estadistica_biomarcadores.md` |
+| 6. Figuras | `python mapa.py`, `mapa_imagen_2x2.py`, `mapa_repr_2x2.py`, `mapa_longitudinal.py` | `results/parte1_jacobianos/figuras/` |
+
+**Parte II** (`scripts/parte2_pls_en_desarrollo/`):
+
+| Paso | Comando | Salida |
+|---|---|---|
+| 1. Variables sistémicas | `python build_dataset_PLS_maestro.py` | `dataset_PLS_maestro.csv` (local, no versionado) |
+| 2. PLS + scores | `python pls_cohorte_jacobianos.py` | `results/parte2_pls_en_desarrollo/cohorte_jacobianos/` |
+
+Los resultados de los pasos 5 (Parte I) y 2 (Parte II) se pueden reproducir directamente con los CSV de entrada. El paso 2 de la Parte I está implementado para un sujeto: el script por lotes original no se conservó (ver *Limitaciones* en el informe).
+
+**Informe:**
+```bash
+cd informe
+tectonic -X compile main.tex        # genera main.pdf
+```
+
+## Estructura
+
+```
+├── README.md
+├── requirements-parte1.txt / requirements-parte2.txt
+├── config/rutas_esperadas.md          rutas de datos que esperan los scripts
+├── notebooks/                         selección de cohorte y prototipo SyN
+├── scripts/
+│   ├── parte1_jacobianos/             QC, biomarcadores, estadística, figuras
+│   └── parte2_pls_en_desarrollo/      variables sistémicas y PLS (exploratorio_previo/: diseño descartado)
+├── results/                           figuras y tablas agregadas (sin datos por sujeto)
+├── docs/                              pipeline, matemáticas, cronología, inventarios, guía de defensa
+└── informe/                           LaTeX (main.tex, secciones/, referencias.bib) y main.pdf
+```
+
+## Privacidad
+
+Ninguna figura muestra identificadores ni datos clínicos por sujeto. Algunos scripts contienen IDs OASIS de los sujetos usados en las figuras, por eso el repositorio es **privado** y se comparte solo con el equipo docente.
 
 ## Referencias principales
 
-- LaMontagne et al. (2019). OASIS-3. *medRxiv*. doi:10.1101/2019.12.13.19014902
-- Maralani et al. (2017). Jacobian operator field. *AJNR* 38(11). doi:10.3174/ajnr.A5352
-- Avants et al. (2008). SyN. *Medical Image Analysis* 12(1).
-- Tustison et al. (2010). N4ITK. *IEEE TMI* 29(6).
-- Farahani et al. (2026). *Aging and metabolism contribute separately to brain-body health.* PLoS Biology. TODO: completar volumen y doi.
-- McIntosh & Lobaugh (2004). PLS for neuroimaging. *NeuroImage* 23.
-
-Ver [`informe/referencias.bib`](informe/referencias.bib).
+LaMontagne et al. (2019) OASIS-3 · Avants et al. (2008) SyN · Tustison et al. (2010) N4 · Hua et al. (2008) TBM · Krishnan et al. (2011) PLS · Farahani et al. (2026). Lista completa en [`informe/referencias.bib`](informe/referencias.bib).

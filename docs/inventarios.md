@@ -23,15 +23,15 @@
 
 | Biomarcador | Parte | Definición | Estado |
 |---|---|---|---|
-| `J_hipocampo_mediano` | I | Mediana de J en Ω = {J > 0.1} | ✅ calculado · ⚠️ sin máscara de hipocampo |
-| `Log_J_mediano` | I | Mediana de log J en Ω | ✅ calculado |
-| `Pct_Atrofia_J085` | I | % de Ω con J ≤ 0.85 | ✅ calculado |
-| `Hippo_norm` | II (Y) | Volumen hipocampal / ICV | 🚧 en uso exploratorio |
-| `Centiloid` | II (Y) | Amiloide cortical (escala Centiloid) | 🚧 |
-| `BMI` | II (X) | kg / m² | 🚧 |
-| `MAP` | II (X) | PAD + (PAS − PAD)/3 | 🚧 |
-| `APOE4_carrier` | II (X) | ≥ 1 alelo ε4 | 🚧 |
-| `Hypertension`, `Diabetes` | II (X, Caso 2) | Antecedente activo o remoto | 🚧 |
+| `J_hipocampo_mediano` | I · II (X) | Mediana de J en Ω = {J > 0.1} | ✅ calculado · ⚠️ sin máscara de hipocampo |
+| `Log_J_mediano` | I · II (X) | Mediana de log J en Ω | ✅ calculado |
+| `Pct_Atrofia_J085` | I · II (X) | % de Ω con J ≤ 0.85 | ✅ calculado |
+| `Age` | II (Y) | Edad al ancla temporal | 🚧 |
+| `BMI` | II (Y) | kg / m² | 🚧 |
+| `MAP` | II (Y) | PAD + (PAS − PAD)/3 | 🚧 |
+| `APOE4_carrier` | II (Y) | ≥ 1 alelo ε4 | 🚧 |
+| `Hypertension`, `Diabetes` | II (Y) | Antecedente activo o remoto | 🚧 |
+| `Hippo_norm`, `Centiloid` | Diseño previo (archivado) | Volumen hipocampal / ICV · amiloide | No se usan en el diseño vigente |
 
 ## 3. Figuras
 
@@ -52,11 +52,12 @@ Convención de colores: **rojo = contracción, azul = expansión**. Ninguna figu
 
 No incluidas, por origen no verificado: `comparacion_3_metodos_partial_corr.png`, `comparacion_de_métodos.png`, `comparacion_sanos_vs_conversores.png`, `boxplots_comparación.png` (carpeta `figuras_reporte/` de la raíz del proyecto original).
 
-### Parte II – preliminares (`results/parte2_pls_en_desarrollo/figuras/`)
+### Parte II – preliminares (`results/parte2_pls_en_desarrollo/cohorte_jacobianos/`)
 
 | Figura | Script |
 |---|---|
-| `PLS_Caso1_CN_MCI_4panel.png`, `PLS_Caso2_CN_MCI_4panel.png` | `run_PLS_sistemico_cerebral.py` (diseño actual) |
-| `PLS_Loadings_CN_MCI_Sex_Caso1.png`, `..._Caso2.png` | `run_PLS_grupos_sexo_2x2.py` (diseño previo) |
-| `PLS_OASIS_LV1_loadings.svg` | `run_PLS_ModeloC.py` |
-| `LV1_Xscore_*.png`, `LV1_Yscore_*.png` | `analisis_LV1_grupos.py` |
+| `LV{1,2,3}_scores.png` (marcador = grupo sano/conversor, color = edad) | `pls_cohorte_jacobianos.py` |
+| `LV{1,2,3}_cargas.png` | `pls_cohorte_jacobianos.py` |
+| `resumen.md` (tabla de LV, cargas y descriptivos por grupo) | `pls_cohorte_jacobianos.py` |
+
+Diseño previo **descartado** (subgrupos CN/MCI): figuras en `results/parte2_pls_en_desarrollo/exploratorio_previo/figuras/`, scripts en `scripts/parte2_pls_en_desarrollo/exploratorio_previo/`.

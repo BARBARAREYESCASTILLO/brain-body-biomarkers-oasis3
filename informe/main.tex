@@ -1,34 +1,61 @@
-\documentclass[12pt,a4paper]{report}
-\usepackage[spanish,es-tabla]{babel}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
+\documentclass[11pt,a4paper]{article}
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}            % Tectonic / XeLaTeX
+\else
+  \usepackage[utf8]{inputenc}      % pdfLaTeX (Overleaf)
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{xcolor}
-\usepackage[margin=2.5cm]{geometry}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{listings}
+\usepackage[margin=2.3cm]{geometry}
 \usepackage[hidelinks]{hyperref}
-\usepackage[numbers]{natbib}
+\usepackage[numbers,sort&compress]{natbib}
 
-\graphicspath{{../results/parte1_jacobianos/figuras/}{../results/parte2_pls_en_desarrollo/figuras/}}
-\newcommand{\todo}[1]{\textcolor{red}{\textbf{TODO:} #1}}
-\newcommand{\endesarrollo}{\begin{center}\fcolorbox{orange}{orange!10}{\parbox{0.9\linewidth}{\textbf{Trabajo en desarrollo.} Esta sección describe experimentos exploratorios. No presenta resultados definitivos.}}\end{center}}
+\graphicspath{{../results/parte1_jacobianos/figuras/}{../results/parte2_pls_en_desarrollo/cohorte_jacobianos/}}
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{[Pendiente: #1]}}}
+\floatname{algorithm}{Algoritmo}
+\renewcommand{\algorithmicrequire}{\textbf{Entrada:}}
+\renewcommand{\algorithmicensure}{\textbf{Salida:}}
+\lstset{basicstyle=\ttfamily\small, frame=single, columns=fullflexible, keepspaces=true}
+\captionsetup{font=small, labelfont=bf}
+\sloppy
 
-\title{Integración de Biomarcadores Estructurales, Cognitivos y Derivados de Determinantes Jacobianos para el Estudio Longitudinal del Envejecimiento Cerebral\\[0.5em]
-\large Procesamiento de imágenes T1 de OASIS-3 para evaluar atrofia cerebral en sujetos sanos y con deterioro cognitivo}
-\author{Bárbara Paulina Reyes Castillo}
-\date{\todo{fecha de entrega}}
+\title{\textbf{Integración de Biomarcadores Estructurales y Derivados de Determinantes Jacobianos para el Estudio Longitudinal del Envejecimiento Cerebral}\\[0.6em]
+\large Procesamiento de imágenes T1 de OASIS-3 para evaluar atrofia cerebral en sujetos sanos y conversores}
+\author{Bárbara Paulina Reyes Castillo\\ \todo{carrera} \\[0.3em]
+\small BME423 -- Procesamiento Digital de Imágenes Médicas}
+\date{\today}
 
 \begin{document}
 \maketitle
-\input{capitulos/00_resumen}
-\tableofcontents
-\input{capitulos/01_introduccion}
-\input{capitulos/02_marco_teorico}
-\input{capitulos/03_parte1_metodos}
-\input{capitulos/04_parte1_resultados}
-\input{capitulos/05_parte2_en_desarrollo}
-\input{capitulos/06_discusion_trabajo_futuro}
+
+\begin{center}
+\small
+\textbf{Repositorio:} \url{https://github.com/BARBARAREYESCASTILLO/brain-body-biomarkers-oasis3} (privado, compartido con el equipo docente)\\
+\textbf{Presentación grabada:} \todo{enlace a YouTube o Google Drive}
+\end{center}
+
+\input{secciones/00_resumen}
+\input{secciones/01_introduccion}
+\input{secciones/02_marco_teorico}
+\input{secciones/03_solucion}
+\input{secciones/04_implementacion}
+\input{secciones/05_resultados}
+\input{secciones/06_analisis}
+\input{secciones/07_conclusiones}
+
 \bibliographystyle{unsrtnat}
 \bibliography{referencias}
 \end{document}

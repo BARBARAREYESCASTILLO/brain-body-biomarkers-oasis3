@@ -1,0 +1,20 @@
+\section{Conclusiones y trabajo futuro}
+
+\subsection{Conclusiones}
+\begin{itemize}
+  \item Se implementó un pipeline longitudinal con registro SyN y determinante Jacobiano para una cohorte de OASIS-3 de sanos estables y conversores. Los 29 sujetos procesados pasaron el control de calidad, sin inversiones topológicas.
+  \item Los mapas de log-Jacobiano muestran patrones visibles de contracción del parénquima y expansión ventricular, más marcados en los conversores.
+  \item Los tres biomarcadores globales definidos no separaron a los grupos, mientras que el volumen hipocampal de FreeSurfer sí lo hizo. La causa principal es metodológica: los biomarcadores se calcularon sin máscara cerebral, sin especificidad regional y sin normalizar por el tiempo de seguimiento.
+  \item El porcentaje de vóxeles con $J\le 0.85$ aumenta con los años de seguimiento, lo que indica que el Jacobiano captura cambio acumulado y que una tasa anualizada sería un mejor biomarcador.
+  \item El análisis PLS cerebro--cuerpo (en desarrollo) no mostró covariación significativa; la presión arterial media fue la única variable sistémica estable.
+\end{itemize}
+
+\subsection{Trabajo futuro}
+\begin{enumerate}
+  \item \textbf{Máscara cerebral e hipocampal:} recalcular los biomarcadores solo dentro del cerebro y del hipocampo segmentado.
+  \item \textbf{Tasas anualizadas:} dividir el cambio por los años entre sesiones para comparar velocidades de atrofia.
+  \item \textbf{Biomarcadores regionales:} resumir $\log J$ por región anatómica (por ejemplo, lóbulo temporal medial) siguiendo la metodología de TBM.
+  \item \textbf{Reconstruir el script por lotes} con N4 explícito para asegurar la trazabilidad completa.
+  \item \textbf{PLS:} eliminar la variable redundante, incorporar los biomarcadores corregidos y, si la muestra lo permite, más sujetos de OASIS-3.
+  \item Integrar otras modalidades disponibles en OASIS-3: grosor cortical, difusión (FA/MD), resonancia funcional y biomarcadores cognitivos.
+\end{enumerate}

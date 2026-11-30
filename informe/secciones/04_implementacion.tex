@@ -1,0 +1,43 @@
+\section{Implementación}
+
+\subsection{Arquitectura del repositorio}
+El código está en Python y se organiza por etapa del proyecto. Los datos de OASIS-3 nunca se versionan: los scripts los leen desde rutas locales documentadas en \texttt{config/rutas\_esperadas.md}.
+
+\begin{table}[h]\centering\small
+\caption{Módulos principales.}\label{tab:modulos}
+\begin{tabular}{p{6.2cm}p{9cm}}\toprule
+Archivo & Función \\ \midrule
+\multicolumn{2}{l}{\textit{notebooks/}} \\
+\texttt{00\_seleccion\_cohorte\_...ipynb} & Criterios de selección de sanos estables y conversores (CDR, MMSE). \\
+\texttt{01\_prototipo\_syn\_...ipynb} & Prototipo con un sujeto: registro SyN y Jacobiano. \\ \midrule
+\multicolumn{2}{l}{\textit{scripts/parte1\_jacobianos/}} \\
+\texttt{calibracion.py} & Control de calidad numérico de los 29 Jacobianos. \\
+\texttt{diagnostico\_jacobianos.py} & Geometría de cada volumen (espacio nativo). \\
+\texttt{log\_jacobiano.py} & Biomarcadores y figura de distribución por grupo. \\
+\texttt{estadistica\_biomarcadores.py} & Tablas de resultados de la Parte~I (QC, Mann--Whitney, Spearman). \\
+\texttt{mapa*.py} & Figuras: mapas Jacobianos, casos por sexo y grupo, figura longitudinal. \\ \midrule
+\multicolumn{2}{l}{\textit{scripts/parte2\_pls\_en\_desarrollo/}} \\
+\texttt{build\_dataset\_PLS\_maestro.py} & Variables sistémicas desde las tablas de OASIS-3. \\
+\texttt{pls\_cohorte\_jacobianos.py} & PLS, permutación, bootstrap, validación cruzada, scores y cargas. \\ \bottomrule
+\end{tabular}
+\end{table}
+
+El núcleo de la Parte~I son tres llamadas de ANTsPy (versión simplificada del prototipo):
+\begin{lstlisting}[language=Python]
+reg = ants.registration(fixed=t1_basal, moving=t1_seguimiento, type_of_transform="SyN")
+jac = ants.create_jacobian_determinant_image(domain_image=t1_basal,
+                                             tx=reg["fwdtransforms"][0], do_log=False)
+\end{lstlisting}
+
+\subsection{Decisiones de diseño}
+\begin{itemize}
+  \item \textbf{Imagen basal como referencia.} El Jacobiano queda en el espacio anatómico inicial: $J<1$ significa que el tejido presente al inicio ocupa menos volumen en el seguimiento.
+  \item \textbf{Solo la componente deformable.} Excluir la transformación afín evita que diferencias globales de posicionamiento o de escala se interpreten como atrofia.
+  \item \textbf{Biomarcadores en espacio nativo.} Normalizar todos los sujetos a un espacio común (MNI) habría permitido mapas grupales, pero agrega un segundo registro y su error. Se optó por resúmenes escalares por sujeto, comparables sin normalización espacial.
+  \item \textbf{Orientación del PLS (X = cerebro).} Sigue a \citet{farahani2026}. Como el PLS de correlación es simétrico, la orientación solo define qué bloque lleva BSR y cuál intervalos de confianza.
+  \item \textbf{Implementación propia del PLS en NumPy.} Permite controlar cada paso (signo, Procrustes, validación cruzada) y elimina dependencias externas. Se fijan semillas para que los resultados sean reproducibles.
+  \item \textbf{Privacidad y acuerdo de uso.} El repositorio es privado, no contiene datos por sujeto y las figuras no muestran identificadores ni datos clínicos individuales.
+\end{itemize}
+
+\subsection{Entorno y reproducibilidad}
+Parte~I: Python 3.12, \texttt{antspyx} 0.6.3, \texttt{nibabel} 5.4, NumPy, Pandas, SciPy y Matplotlib (\texttt{requirements-parte1.txt}). Parte~II: Python 3.13--3.14 con NumPy, Pandas, SciPy y Matplotlib (\texttt{requirements-parte2.txt}). El \texttt{README.md} describe cómo obtener los datos de OASIS-3, instalar dependencias y ejecutar cada etapa. El registro de un sujeto tomó $1.26 \pm 0.12$ minutos en un computador personal.

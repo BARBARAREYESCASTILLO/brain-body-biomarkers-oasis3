@@ -1,0 +1,73 @@
+\section{Metodología experimental y resultados}
+
+\subsection{Métricas}
+\begin{itemize}
+  \item \textbf{Calidad del registro:} inversiones topológicas ($J\le 0$), rango de $J$ y porcentaje de tejido estable.
+  \item \textbf{Capacidad de discriminación (Parte~I):} diferencia entre sanos y conversores con U de Mann--Whitney y tamaño de efecto $r_{rb}$ ($r_{rb}>0$: mayor en conversores). Como referencia externa se usa el volumen hipocampal normalizado por volumen intracraneal de FreeSurfer (\texttt{Hippo\_norm}).
+  \item \textbf{Validez:} correlación de Spearman de cada biomarcador con \texttt{Hippo\_norm} y con los años de seguimiento.
+  \item \textbf{PLS (Parte~II):} covarianza explicada por LV, $p$ de permutación, correlación de scores $r$, $r_{CV}$ en validación cruzada con su $p$, e intervalos y BSR bootstrap.
+\end{itemize}
+Los valores se generan con \texttt{estadistica\_biomarcadores.py} y \texttt{pls\_cohorte\_jacobianos.py}, que escriben tablas agregadas en \texttt{results/}.
+
+\subsection{Parte I: control de calidad}
+Los 29 Jacobianos fueron aprobados: no hubo inversiones topológicas, el mínimo de $J$ estuvo entre 0.10 y 0.48, y el máximo entre 1.96 y 14.94. La media de $J$ sobre el volumen con $J>0.1$ fue $1.0000$ en todos los sujetos. Este resultado se analiza en la Sección~\ref{sec:analisis}. Los sanos tuvieron en promedio $61.8\pm10.1$\,\% de vóxeles estables y los conversores $56.1\pm16.8$\,\% ($p=0.64$).
+
+\subsection{Parte I: biomarcadores}
+
+\begin{table}[h]\centering
+\caption{Biomarcadores por grupo (media $\pm$ DE). U de Mann--Whitney bilateral.}\label{tab:biomarcadores}
+\small
+\begin{tabular}{lcccc}\toprule
+Variable & Sanos ($n=17$) & Conversores ($n=12$) & $p$ & $r_{rb}$ \\ \midrule
+\texttt{J\_hipocampo\_mediano} & $0.9996 \pm 0.0008$ & $0.9990 \pm 0.0023$ & 0.341 & $-0.22$ \\
+\texttt{Log\_J\_mediano} & $-0.0004 \pm 0.0008$ & $-0.0010 \pm 0.0023$ & 0.341 & $-0.22$ \\
+\texttt{Pct\_Atrofia\_J085} (\%) & $8.69 \pm 5.0$ & $10.72 \pm 7.6$ & 0.982 & $+0.01$ \\ \midrule
+\texttt{Hippo\_norm} (FreeSurfer, $\times 10^{3}$) & $5.50 \pm 0.70$ & $4.21 \pm 0.58$ & $<0.001$ & $-0.86$ \\
+Años de seguimiento & $7.1 \pm 3.5$ & $5.0 \pm 3.4$ & 0.106 & $-0.36$ \\ \bottomrule
+\end{tabular}
+\end{table}
+
+Ningún biomarcador Jacobiano difirió entre los grupos (Tabla~\ref{tab:biomarcadores}, Figura~\ref{fig:violin}). En cambio, el volumen hipocampal normalizado fue 23\,\% menor en los conversores, con un efecto grande. Los biomarcadores Jacobianos no se correlacionaron con \texttt{Hippo\_norm} ($|\rho|\le 0.09$, $p\ge 0.64$). \texttt{Pct\_Atrofia\_J085} sí se correlacionó con los años de seguimiento ($\rho = 0.50$, $p = 0.006$). \texttt{J\_hipocampo\_mediano} y \texttt{Log\_J\_mediano} tuvieron una correlación de rangos de 1.000: son la misma información en dos escalas.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.95\linewidth]{violinplot_jacobianos.png}
+\caption{Distribución de los tres biomarcadores Jacobianos en sanos estables y conversores, con el $p$ de Mann--Whitney.}
+\label{fig:violin}
+\end{figure}
+
+\subsection{Parte I: visualización de los Jacobianos}
+La Figura~\ref{fig:comparativa} muestra los mapas Jacobianos de un sano y un conversor. En el conversor predominan regiones de contracción y expansión de mayor magnitud y extensión, entre ellas la expansión ventricular. La Figura~\ref{fig:longitudinal} superpone el log-Jacobiano a la T1 basal en ambos grupos. En los conversores se observa una expansión ventricular marcada (azul) junto con contracción del parénquima (rojo); en los sanos, los cambios son más difusos y de menor amplitud. Las figuras también muestran señal fuera del cerebro (cuero cabelludo y fondo), lo que motiva una de las limitaciones discutidas.
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.9\linewidth]{figura_comparativa_jacobiano_20v20.png}
+\caption{Determinante Jacobiano en cortes axial, coronal y sagital de un sano estable (arriba) y un conversor (abajo). \textcolor{red!70!black}{Rojo: contracción ($J<1$)}; \textcolor{blue!70!black}{azul: expansión ($J>1$)}; transparente: $0.95 \le J \le 1.05$.}
+\label{fig:comparativa}
+\end{figure}
+
+\begin{figure}[h]\centering
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{poster_progresion_demencia.png}\caption{Conversores (CDR $0\to3$)}\end{subfigure}\hfill
+\begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{poster_envejecimiento_normal.png}\caption{Sanos estables (CDR $0\to0$)}\end{subfigure}
+\caption{Figura longitudinal por sexo: T1 basal, log-Jacobiano superpuesto y T1 de seguimiento (corte coronal). Escala común: \textcolor{red!70!black}{rojo = contracción}, \textcolor{blue!70!black}{azul = expansión}.}
+\label{fig:longitudinal}
+\end{figure}
+
+\subsection{Parte II: PLS cerebro--cuerpo (preliminar)}
+
+\begin{table}[h]\centering
+\caption{Variables latentes del PLS ($n=29$; 1000 permutaciones y bootstraps; validación cruzada 80/20 $\times$ 100).}\label{tab:pls}
+\begin{tabular}{lccccc}\toprule
+LV & \% covarianza & $p_{perm}$ & $r$ scores & $r_{CV}$ & $p_{CV}$ \\ \midrule
+LV1 & 83.0 & 0.255 & 0.51 & 0.26 & 0.119 \\
+LV2 & 17.0 & 0.219 & 0.39 & $-0.05$ & 0.644 \\
+LV3 & 0.0 & 0.197 & 0.34 & $-0.29$ & 0.960 \\ \bottomrule
+\end{tabular}
+\end{table}
+
+Ninguna LV fue significativa (Tabla~\ref{tab:pls}). LV1 concentró el 83\,\% de la covarianza: \texttt{J\_hipocampo\_mediano} y \texttt{Log\_J\_mediano} cargaron $-0.53$ (BSR $-2.2$, cerca del umbral de estabilidad) y, del lado sistémico, la única carga estable fue la presión arterial media ($+0.38$, IC 95\,\% $[0.16, 0.60]$) (Figura~\ref{fig:pls}). En los scores, la mayoría de los sujetos se concentra en un rango estrecho del eje cerebral, sin separación entre sanos y conversores. LV3 explica 0\,\% porque dos de las tres variables de $X$ son redundantes.
+
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{LV1_cargas.png}\\[2mm]
+\includegraphics[width=0.6\linewidth]{LV1_scores.png}
+\caption{LV1 del PLS. Arriba: cargas cerebrales y sistémicas con IC 95\,\% bootstrap (oscuro: estable). Abajo: scores; triángulo = sano estable, cuadrado = conversor; color = edad.}
+\label{fig:pls}
+\end{figure}

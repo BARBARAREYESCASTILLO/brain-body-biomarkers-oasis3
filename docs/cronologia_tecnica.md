@@ -34,9 +34,10 @@ Fechas reconstruidas desde las fechas de modificación de los archivos del proye
 | 19-10 22:32–22:37 | PLS principal y por sexo | `run_PLS_principal.py`, `run_PLS_sex.py` (no incluidos) |
 | 20-10 17:34 | Se agrega `Grupo_Cognitivo` | `dataset_PLS_principal.csv`, `resumen_grupos_cognitivos.csv` (TODO: script no encontrado) |
 | 21-10 11:13 | Análisis de casos completos y NA | `N_complete_case_modelos_PLS.csv`, `NA_por_variable_PLS.csv` |
-| 21-10 11:17 | PLS Modelo C (exploratorio) | `run_PLS_ModeloC.py` |
-| 21-10 11:33 | Scores de LV1 por grupo | `analisis_LV1_grupos.py` |
-| 21-10 11:39–12:16 | PLS por grupo × sexo | `run_PLS_grupos_sexo.py` (no incluido), `run_PLS_grupos_sexo_2x2.py` |
-| 21-10 12:52 | **Diseño actual: Caso 1 y Caso 2** | `run_PLS_sistemico_cerebral.py` |
+| 21-10 11:17 | PLS Modelo C (exploratorio) | `exploratorio_previo/run_PLS_ModeloC.py` |
+| 21-10 11:33 | Scores de LV1 por grupo | `exploratorio_previo/analisis_LV1_grupos.py` |
+| 21-10 11:39–12:16 | PLS por grupo × sexo | `run_PLS_grupos_sexo.py` (no incluido), `exploratorio_previo/run_PLS_grupos_sexo_2x2.py` |
+| 21-10 12:52 | Casos 1 y 2 con subgrupos CN/MCI × sexo (**descartado después**) | `exploratorio_previo/run_PLS_sistemico_cerebral.py` |
+| 29-11 | **Diseño vigente**: PLS en la cohorte de la Parte I (sanos vs conversores, N = 29), X = 3 biomarcadores Jacobianos, Y = cuerpo | `pls_cohorte_jacobianos.py` |
 | TODO | Validación de biomarcadores, integración con Jacobianos | Pendiente |
 | TODO | Entrega final | Pendiente |
