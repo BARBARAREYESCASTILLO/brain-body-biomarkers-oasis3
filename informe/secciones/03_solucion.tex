@@ -19,7 +19,7 @@ La solución tiene dos etapas encadenadas (Figura~\ref{fig:pipeline}). La Parte~
 \draw[flecha] (t1) -- (n4); \draw[flecha] (n4) -- (syn); \draw[flecha] (syn) -- (jac); \draw[flecha] (jac) -- (bio);
 \draw[flecha] (bio) -- (pls); \draw[flecha] (body) -- (pls); \draw[flecha] (pls) -- (inf);
 \node[draw, dashed, inner sep=3mm, fit=(t1)(bio), label={[font=\footnotesize\bfseries]above:Parte I (completada)}] {};
-\node[draw, dashed, inner sep=3mm, fit=(body)(inf), label={[font=\footnotesize\bfseries]below:Parte II (en desarrollo)}] {};
+\node[draw, dashed, inner sep=3mm, fit=(body)(inf), label={[font=\footnotesize\bfseries]below:Parte II}] {};
 \end{tikzpicture}}
 \caption{Arquitectura de la solución. Cada sujeto aporta un par de imágenes T1; la Parte~I extrae biomarcadores cerebrales de cambio de volumen y la Parte~II los relaciona con seis variables sistémicas, en cada grupo por separado.}
 \label{fig:pipeline}

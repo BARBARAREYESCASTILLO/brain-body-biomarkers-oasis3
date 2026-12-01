@@ -24,7 +24,7 @@ Fechas reconstruidas desde las fechas de modificación de los archivos del proye
 | 14-10 | **Figura longitudinal** CDR 0→3 / CDR 0→0 por sexo | `mapa_longitudinal.py` |
 | **15-10** | **Primera entrega** (Parte I) | `Primer_avance_Barbara_Reyes.docx` (fuera del repositorio: sus figuras muestran IDs de sujetos) |
 
-## Parte II – PLS (en desarrollo)
+## Parte II – PLS
 
 | Fecha (2026) | Hito | Evidencia |
 |---|---|---|

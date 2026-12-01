@@ -4,7 +4,7 @@
 
 Evaluar los biomarcadores cerebrales de la Parte I junto con el perfil sistémico de cada sujeto. El mensaje del proyecto es que **mirar solo el cerebro no basta**: el cambio estructural debe interpretarse junto con el estado del cuerpo.
 
-## Análisis vigente — `scripts/parte2_pls_en_desarrollo/pls_farahani_por_grupo.py`
+## Análisis vigente — `scripts/parte2_pls/pls_farahani_por_grupo.py`
 
 Adaptado del código publicado con Farahani et al. (2026), `code12_HCPA_PLS.py`, que usa `pyls.behavioral_pls` (netneurolab).
 
@@ -24,7 +24,7 @@ Cambios respecto al código original:
 - `np.row_stack = np.vstack` por compatibilidad con NumPy ≥ 2.4;
 - `permindices=True` para la versión actual de pyls.
 
-Salidas en `results/parte2_pls_en_desarrollo/pls_por_grupo/<grupo>/`:
+Salidas en `results/parte2_pls/pls_por_grupo/<grupo>/`:
 - `varianza_explicada.png`
 - `LV{1,2}_scores_por_sexo.png`
 - `LV{1,2}_cargas_cuerpo.png` y `LV{1,2}_cargas_cerebro.png`
@@ -42,9 +42,9 @@ Salidas en `results/parte2_pls_en_desarrollo/pls_por_grupo/<grupo>/`:
 - **Sanos:** el efecto de la edad refleja el tiempo de seguimiento, porque los mayores tuvieron seguimientos más cortos (ρ = −0.50, p = 0.042).
 - **Significancia:** ninguna LV es significativa, y los scores no difieren entre sexos con este N.
 
-## PLS por sexo — `scripts/parte2_pls_en_desarrollo/pls_farahani_por_sexo.py`
+## PLS por sexo — `scripts/parte2_pls/pls_farahani_por_sexo.py`
 
-Mismo método, pero con un modelo por sexo, como en Farahani (sanos y conversores juntos). La figura `results/parte2_pls_en_desarrollo/pls_por_sexo/LV1_scores_por_sexo.png` replica su Fig. 1c: color = edad, triángulo = sano, cuadrado = conversor, * = p perm < 0.05.
+Mismo método, pero con un modelo por sexo, como en Farahani (sanos y conversores juntos). La figura `results/parte2_pls/pls_por_sexo/LV1_scores_por_sexo.png` replica su Fig. 1c: color = edad, triángulo = sano, cuadrado = conversor, * = p perm < 0.05.
 
 | Sexo | LV1: % var · p perm · r | Cargas estables |
 |---|---|---|

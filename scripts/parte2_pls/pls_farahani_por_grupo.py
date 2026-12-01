@@ -17,7 +17,7 @@ Requiere pyls de netneurolab (https://github.com/netneurolab/pypyls), además de
 matplotlib, seaborn y openpyxl.
 
 Uso:  python pls_farahani_por_grupo.py
-Salida: results/parte2_pls_en_desarrollo/pls_por_grupo/<grupo>/ (figuras + resumen.md; el Excel con scores
+Salida: results/parte2_pls/pls_por_grupo/<grupo>/ (figuras + resumen.md; el Excel con scores
         individuales queda local, no se versiona)
 """
 from pathlib import Path
@@ -39,7 +39,7 @@ from pyls import behavioral_pls  # noqa: E402
 #------------------------------------------------------------------------------
 
 BASE = Path(r"G:\Otros ordenadores\Mi PC\Barbara_Reyes")   # ver config/rutas_esperadas.md
-SALIDA = Path(__file__).resolve().parents[2] / "results" / "parte2_pls_en_desarrollo" / "pls_por_grupo"
+SALIDA = Path(__file__).resolve().parents[2] / "results" / "parte2_pls" / "pls_por_grupo"
 
 X_VARS = {"Log_J_mediano": "Log-J mediano", "Pct_Atrofia_J085": "% atrofia (J ≤ 0.85)"}
 Y_VARS = {"Age": "Edad", "BMI": "BMI", "MAP": "Presión arterial media", "APOE4_carrier": "APOE ε4 portador",
@@ -233,7 +233,7 @@ def resumen(res, xload, s, grupo):
 def main():
     d = cargar()
     L = ["# PLS cerebro–cuerpo por grupo (adaptación de Farahani et al.) — RESULTADO PRELIMINAR", "",
-         "> Parte II en desarrollo. N pequeño por grupo: interpretar con cautela. Sin datos por sujeto.", "",
+         "> N pequeño por grupo: interpretar con cautela. Sin datos por sujeto.", "",
          f"- X (cerebro): {', '.join(X_VARS)} · Y (cuerpo): {', '.join(Y_VARS)}",
          f"- pyls `behavioral_pls`: {NSPINS} permutaciones de sujetos, {NSPINS} bootstraps (sin remuestreos con "
          "columnas constantes), seed 0. Cargas X con IC desde el PLS invertido (Y, X), como en Farahani.", ""]

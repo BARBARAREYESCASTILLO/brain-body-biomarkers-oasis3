@@ -1,6 +1,6 @@
 # PLS cerebro–cuerpo por grupo (adaptación de Farahani et al.) — RESULTADO PRELIMINAR
 
-> Parte II en desarrollo. N pequeño por grupo: interpretar con cautela. Sin datos por sujeto.
+> N pequeño por grupo: interpretar con cautela. Sin datos por sujeto.
 
 - X (cerebro): Log_J_mediano, Pct_Atrofia_J085 · Y (cuerpo): Age, BMI, MAP, APOE4_carrier, Hypertension, Diabetes
 - pyls `behavioral_pls`: 1000 permutaciones de sujetos, 1000 bootstraps (sin remuestreos con columnas constantes), seed 0. Cargas X con IC desde el PLS invertido (Y, X), como en Farahani.

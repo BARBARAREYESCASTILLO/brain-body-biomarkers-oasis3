@@ -1,6 +1,6 @@
 # PLS cerebro–cuerpo en la cohorte de Jacobianos — RESULTADO PRELIMINAR
 
-> 🚧 Parte II en desarrollo. N pequeño: interpretar con cautela. Sin datos por sujeto.
+> N pequeño: interpretar con cautela. Sin datos por sujeto.
 
 - N = 29 (17 Sano_Estable, 12 Progresion_CDR3; 18 mujeres, 11 hombres)
 - X (cerebro): J_hipocampo_mediano, Log_J_mediano, Pct_Atrofia_J085

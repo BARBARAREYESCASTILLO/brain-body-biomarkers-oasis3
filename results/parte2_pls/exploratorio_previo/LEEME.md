@@ -4,4 +4,4 @@ Figuras del primer diseño de la Parte II: base completa de OASIS-3 con subgrupo
 
 Se conservan solo como registro. **No son resultados del proyecto.** El análisis vigente está en `../cohorte_jacobianos/`.
 
-Scripts de origen: `scripts/parte2_pls_en_desarrollo/exploratorio_previo/`.
+Scripts de origen: `scripts/parte2_pls/exploratorio_previo/`.

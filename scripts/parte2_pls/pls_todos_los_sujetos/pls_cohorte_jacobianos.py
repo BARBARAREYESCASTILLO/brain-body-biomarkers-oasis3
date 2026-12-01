@@ -12,7 +12,7 @@ analisis_PLS_farahani/scripts/pls_analisis.py: 1000 permutaciones, 1000 bootstra
 validación cruzada 80/20 (100 particiones) con su propia permutación.
 
 Uso:  python pls_cohorte_jacobianos.py
-Salida: results/parte2_pls_en_desarrollo/pls_todos_los_sujetos/ (figuras + resumen.md, sin datos por sujeto)
+Salida: results/parte2_pls/pls_todos_los_sujetos/ (figuras + resumen.md, sin datos por sujeto)
 """
 from pathlib import Path
 
@@ -28,7 +28,7 @@ BASE = Path(r"G:\Otros ordenadores\Mi PC\Barbara_Reyes")   # ver config/rutas_es
 CSV_COHORTE = BASE / "cohort_20v20.csv"
 CSV_JACOBIANOS = BASE / "Magíster_proce" / "datos_jacobianos_reales.csv"
 CSV_MAESTRO = BASE / "dataset_PLS_maestro.csv"
-SALIDA = Path(__file__).resolve().parents[3] / "results" / "parte2_pls_en_desarrollo" / "pls_todos_los_sujetos"
+SALIDA = Path(__file__).resolve().parents[3] / "results" / "parte2_pls" / "pls_todos_los_sujetos"
 
 X_VARS = {"J_hipocampo_mediano": "J mediano", "Log_J_mediano": "Log-J mediano", "Pct_Atrofia_J085": "% atrofia (J ≤ 0.85)"}
 Y_VARS = {"Age": "Edad", "BMI": "BMI", "MAP": "Presión arterial media", "APOE4_carrier": "APOE ε4 portador",
@@ -172,7 +172,7 @@ def fig_scores(r, d, lv):
 def resumen(r, d):
     n, k = len(d), len(r["s"])
     L = ["# PLS cerebro–cuerpo en la cohorte de Jacobianos — RESULTADO PRELIMINAR", "",
-         "> 🚧 Parte II en desarrollo. N pequeño: interpretar con cautela. Sin datos por sujeto.", "",
+         "> N pequeño: interpretar con cautela. Sin datos por sujeto.", "",
          f"- N = {n} ({(d.Grupo == 'Sano_Estable').sum()} Sano_Estable, {(d.Grupo == 'Progresion_CDR3').sum()} Progresion_CDR3; "
          f"{(d.Sexo == 'Mujer').sum()} mujeres, {(d.Sexo == 'Hombre').sum()} hombres)",
          f"- X (cerebro): {', '.join(X_VARS)}", f"- Y (cuerpo): {', '.join(Y_VARS)}",

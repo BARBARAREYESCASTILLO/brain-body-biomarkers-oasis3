@@ -52,7 +52,7 @@ Convención de colores: **rojo = contracción, azul = expansión**. Ninguna figu
 
 No incluidas, por origen no verificado: `comparacion_3_metodos_partial_corr.png`, `comparacion_de_métodos.png`, `comparacion_sanos_vs_conversores.png`, `boxplots_comparación.png` (carpeta `figuras_reporte/` de la raíz del proyecto original).
 
-### Parte II (`results/parte2_pls_en_desarrollo/pls_por_grupo/<grupo>/`)
+### Parte II (`results/parte2_pls/pls_por_grupo/<grupo>/`)
 
 | Figura | Script |
 |---|---|
@@ -61,6 +61,6 @@ No incluidas, por origen no verificado: `comparacion_3_metodos_partial_corr.png`
 | `LV{1,2}_cargas_cuerpo.png`, `LV{1,2}_cargas_cerebro.png` (IC 95 %; rojo = estable) | `pls_farahani_por_grupo.py` |
 | `../resumen.md` (LV, cargas, scores por sexo) | `pls_farahani_por_grupo.py` |
 
-Referencia (PLS con todos los sujetos juntos): `results/parte2_pls_en_desarrollo/pls_todos_los_sujetos/`, script `pls_todos_los_sujetos/pls_cohorte_jacobianos.py`.
+Referencia (PLS con todos los sujetos juntos): `results/parte2_pls/pls_todos_los_sujetos/`, script `pls_todos_los_sujetos/pls_cohorte_jacobianos.py`.
 
-Diseño previo **descartado** (subgrupos CN/MCI): figuras en `results/parte2_pls_en_desarrollo/exploratorio_previo/figuras/`, scripts en `scripts/parte2_pls_en_desarrollo/exploratorio_previo/`.
+Diseño previo **descartado** (subgrupos CN/MCI): figuras en `results/parte2_pls/exploratorio_previo/figuras/`, scripts en `scripts/parte2_pls/exploratorio_previo/`.

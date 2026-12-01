@@ -67,14 +67,14 @@ El repositorio **no contiene datos**: OASIS-3 exige un acuerdo de uso y no permi
 | 5. Estadística | `python estadistica_biomarcadores.py` | `results/parte1_jacobianos/estadistica_biomarcadores.md` |
 | 6. Figuras | `python mapa.py`, `mapa_imagen_2x2.py`, `mapa_repr_2x2.py`, `mapa_longitudinal.py` | `results/parte1_jacobianos/figuras/` |
 
-**Parte II** (`scripts/parte2_pls_en_desarrollo/`):
+**Parte II** (`scripts/parte2_pls/`):
 
 | Paso | Comando | Salida |
 |---|---|---|
 | 1. Variables sistémicas | `python build_dataset_PLS_maestro.py` | `dataset_PLS_maestro.csv` (local, no versionado) |
-| 2. PLS por grupo + scores por sexo (Farahani) | `python pls_farahani_por_grupo.py` | `results/parte2_pls_en_desarrollo/pls_por_grupo/` |
-| 3. PLS por sexo (Farahani, Fig. 1c) | `python pls_farahani_por_sexo.py` | `results/parte2_pls_en_desarrollo/pls_por_sexo/` |
-| (referencia) PLS con todos los sujetos juntos | `python pls_todos_los_sujetos/pls_cohorte_jacobianos.py` | `results/parte2_pls_en_desarrollo/pls_todos_los_sujetos/` |
+| 2. PLS por grupo + scores por sexo (Farahani) | `python pls_farahani_por_grupo.py` | `results/parte2_pls/pls_por_grupo/` |
+| 3. PLS por sexo (Farahani, Fig. 1c) | `python pls_farahani_por_sexo.py` | `results/parte2_pls/pls_por_sexo/` |
+| (referencia) PLS con todos los sujetos juntos | `python pls_todos_los_sujetos/pls_cohorte_jacobianos.py` | `results/parte2_pls/pls_todos_los_sujetos/` |
 
 Los resultados de los pasos 5 (Parte I) y 2 (Parte II) se pueden reproducir directamente con los CSV de entrada. El paso 2 de la Parte I está implementado para un sujeto: el script por lotes original no se conservó (ver *Limitaciones* en el informe).
 
@@ -93,7 +93,7 @@ tectonic -X compile main.tex        # genera main.pdf
 ├── notebooks/                         selección de cohorte y prototipo SyN
 ├── scripts/
 │   ├── parte1_jacobianos/             QC, biomarcadores, estadística, figuras
-│   └── parte2_pls_en_desarrollo/      variables sistémicas, PLS por grupo (vigente), pls_todos_los_sujetos/ (referencia),
+│   └── parte2_pls/      variables sistémicas, PLS por grupo (vigente), pls_todos_los_sujetos/ (referencia),
 │                                      exploratorio_previo/ (diseño CN/MCI descartado)
 ├── results/                           figuras y tablas agregadas (sin datos por sujeto)
 ├── docs/                              pipeline, matemáticas, cronología, inventarios, guía de defensa

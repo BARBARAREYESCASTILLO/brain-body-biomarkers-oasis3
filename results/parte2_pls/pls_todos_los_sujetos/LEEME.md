@@ -8,6 +8,6 @@ PLS cerebro–cuerpo con los 29 sujetos de la cohorte en un solo modelo (sin sep
 - Resultado: ninguna LV significativa (LV1: 83 % de covarianza, p = 0.255; MAP es la única carga estable)
 
 Se conserva como referencia. El análisis vigente de la Parte II es el PLS por grupo adaptado de Farahani
-(`../pls_por_grupo/`, script `scripts/parte2_pls_en_desarrollo/pls_farahani_por_grupo.py`).
+(`../pls_por_grupo/`, script `scripts/parte2_pls/pls_farahani_por_grupo.py`).
 
-Script: `scripts/parte2_pls_en_desarrollo/pls_todos_los_sujetos/pls_cohorte_jacobianos.py`.
+Script: `scripts/parte2_pls/pls_todos_los_sujetos/pls_cohorte_jacobianos.py`.

@@ -21,7 +21,7 @@ C:\Barbara_Reyes\
 | Script | Constantes de ruta |
 |---|---|
 | `scripts/parte1_jacobianos/*.py` | `BASE`, `DIR_JAC`, `DIR_SUJETOS`, `directorio_jacobianos` |
-| `scripts/parte2_pls_en_desarrollo/build_dataset_PLS_maestro.py` | `BASE`, `OUT` |
-| `scripts/parte2_pls_en_desarrollo/run_*.py` | Leen CSV del directorio de trabajo |
+| `scripts/parte2_pls/build_dataset_PLS_maestro.py` | `BASE`, `OUT` |
+| `scripts/parte2_pls/run_*.py` | Leen CSV del directorio de trabajo |
 
 Nota: ITK no abre rutas absolutas con caracteres no ASCII (`Magíster`). `mapa_longitudinal.py` lo resuelve con `leer_ants()`, que cambia de directorio y lee con ruta relativa.

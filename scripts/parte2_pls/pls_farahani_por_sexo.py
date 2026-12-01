@@ -10,7 +10,7 @@ marcador = grupo (triángulo = sano estable, cuadrado = conversor). Como en Fara
 de la LV < 0.05.
 
 Uso:  python pls_farahani_por_sexo.py
-Salida: results/parte2_pls_en_desarrollo/pls_por_sexo/ (LV1_scores_por_sexo.png + resumen.md)
+Salida: results/parte2_pls/pls_por_sexo/ (LV1_scores_por_sexo.png + resumen.md)
 """
 from pathlib import Path
 
@@ -24,7 +24,7 @@ from matplotlib.lines import Line2D  # noqa: E402
 
 from pls_farahani_por_grupo import X_VARS, Y_VARS, cargar, correr_pls  # noqa: E402
 
-SALIDA = Path(__file__).resolve().parents[2] / "results" / "parte2_pls_en_desarrollo" / "pls_por_sexo"
+SALIDA = Path(__file__).resolve().parents[2] / "results" / "parte2_pls" / "pls_por_sexo"
 SEXOS = {"Hombre": ("Hombres", "#1f5fa8"), "Mujer": ("Mujeres", "#c0392b")}   # color del marco, como Farahani
 MARCA = {"Sano_Estable": ("^", "Sano estable"), "Progresion_CDR3": ("s", "Conversor")}
 
