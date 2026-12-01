@@ -19,7 +19,7 @@ Bárbara Paulina Reyes Castillo · Ingeniería Civil Biomédica, Universidad de 
 
 **Resultados principales:** los 29 Jacobianos pasan el QC (0 inversiones). Por sí solos, los biomarcadores cerebrales no separan los grupos (p ≥ 0.34). Al sumar el cuerpo, cada grupo muestra un patrón distinto: en los conversores el cambio cerebral covaría con la **presión arterial media** (carga −0.40, estable) y en los sanos con la **edad** y el tiempo de seguimiento (no significativos, p ≥ 0.11). Por sexo, en las **mujeres** la LV1 es **significativa** (p perm = 0.048): más presión arterial e hipertensión se asocian con más contracción cerebral; en los hombres no hay un patrón confiable (depende de un solo sujeto). Detalle y discusión en el informe.
 
-Convención de colores en las figuras de Jacobianos: 🔴 rojo = contracción · 🔵 azul = expansión.
+Convención de colores en las figuras de Jacobianos: rojo = contracción , azul = expansión.
 
 ## Requisitos
 
