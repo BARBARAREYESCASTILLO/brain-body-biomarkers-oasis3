@@ -15,9 +15,9 @@ Bárbara Paulina Reyes Castillo · Ingeniería Civil Biomédica, Universidad de 
 | Parte | Contenido |
 |---|---|
 | **I** | Cohorte 40 → 29 sujetos · registro SyN (ANTsPy) · determinante Jacobiano · biomarcadores (`Log_J_mediano`, `Pct_Atrofia_J085`) · QC · figuras longitudinales por sexo |
-| **II** | PLS cerebro–cuerpo adaptado del código de Farahani, **un modelo por grupo** (sanos n = 17, conversores n = 12), con scores evaluados por sexo. X = biomarcadores Jacobianos; Y = edad, BMI, MAP, APOE4, hipertensión, diabetes |
+| **II** | PLS cerebro–cuerpo adaptado del código de Farahani: **un modelo por grupo** (sanos n = 17, conversores n = 12, scores comparados por sexo) y **un modelo por sexo** (mujeres n = 18, hombres n = 11), como en el paper. X = biomarcadores Jacobianos; Y = edad, BMI, MAP, APOE4, hipertensión, diabetes |
 
-**Resultados principales:** los 29 Jacobianos pasan el QC (0 inversiones). Por sí solos, los biomarcadores cerebrales no separan los grupos (p ≥ 0.34). Al sumar el cuerpo, cada grupo muestra un patrón distinto: en los conversores el cambio cerebral covaría con la **presión arterial media** (carga −0.40, estable) y en los sanos con la **edad** y el tiempo de seguimiento. Ninguna variable latente es significativa por permutación (p ≥ 0.11) y los scores no difieren entre sexos (muestras pequeñas). Detalle y discusión en el informe.
+**Resultados principales:** los 29 Jacobianos pasan el QC (0 inversiones). Por sí solos, los biomarcadores cerebrales no separan los grupos (p ≥ 0.34). Al sumar el cuerpo, cada grupo muestra un patrón distinto: en los conversores el cambio cerebral covaría con la **presión arterial media** (carga −0.40, estable) y en los sanos con la **edad** y el tiempo de seguimiento (no significativos, p ≥ 0.11). Por sexo, en las **mujeres** la LV1 es **significativa** (p perm = 0.048): más presión arterial e hipertensión se asocian con más contracción cerebral; en los hombres no hay un patrón confiable (depende de un solo sujeto). Detalle y discusión en el informe.
 
 Convención de colores en las figuras de Jacobianos: 🔴 rojo = contracción · 🔵 azul = expansión.
 
@@ -73,6 +73,7 @@ El repositorio **no contiene datos**: OASIS-3 exige un acuerdo de uso y no permi
 |---|---|---|
 | 1. Variables sistémicas | `python build_dataset_PLS_maestro.py` | `dataset_PLS_maestro.csv` (local, no versionado) |
 | 2. PLS por grupo + scores por sexo (Farahani) | `python pls_farahani_por_grupo.py` | `results/parte2_pls_en_desarrollo/pls_por_grupo/` |
+| 3. PLS por sexo (Farahani, Fig. 1c) | `python pls_farahani_por_sexo.py` | `results/parte2_pls_en_desarrollo/pls_por_sexo/` |
 | (referencia) PLS con todos los sujetos juntos | `python pls_todos_los_sujetos/pls_cohorte_jacobianos.py` | `results/parte2_pls_en_desarrollo/pls_todos_los_sujetos/` |
 
 Los resultados de los pasos 5 (Parte I) y 2 (Parte II) se pueden reproducir directamente con los CSV de entrada. El paso 2 de la Parte I está implementado para un sujeto: el script por lotes original no se conservó (ver *Limitaciones* en el informe).

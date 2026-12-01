@@ -42,6 +42,17 @@ Salidas en `results/parte2_pls_en_desarrollo/pls_por_grupo/<grupo>/`:
 - **Sanos:** el efecto de la edad refleja el tiempo de seguimiento, porque los mayores tuvieron seguimientos más cortos (ρ = −0.50, p = 0.042).
 - **Significancia:** ninguna LV es significativa, y los scores no difieren entre sexos con este N.
 
+## PLS por sexo — `scripts/parte2_pls_en_desarrollo/pls_farahani_por_sexo.py`
+
+Mismo método, pero con un modelo por sexo, como en Farahani (sanos y conversores juntos). La figura `results/parte2_pls_en_desarrollo/pls_por_sexo/LV1_scores_por_sexo.png` replica su Fig. 1c: color = edad, triángulo = sano, cuadrado = conversor, * = p perm < 0.05.
+
+| Sexo | LV1: % var · p perm · r | Cargas estables |
+|---|---|---|
+| Mujeres (n = 18) | 95.6 % · **0.048** · 0.62 | Log-J −0.56, % atrofia +0.61 ↔ **MAP +0.56**, **hipertensión +0.35** |
+| Hombres (n = 11) | 78.8 % · 0.223 · 0.87 | No confiables: el modelo depende de un único conversor con diabetes (sin él, r = −0.32) |
+
+Es la única LV significativa del proyecto. Debe tratarse como exploratoria: p cercano a 0.05 y varios modelos sin corrección por comparaciones múltiples.
+
 ## Análisis de referencia — `pls_todos_los_sujetos/`
 
 PLS con los 29 sujetos juntos (X = 3 biomarcadores Jacobianos, implementación propia en NumPy). LV1: 83 % de covarianza, p = 0.255; MAP es la única carga estable (+0.38). Se conserva como referencia.

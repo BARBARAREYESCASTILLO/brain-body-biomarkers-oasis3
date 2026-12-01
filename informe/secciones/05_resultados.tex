@@ -47,6 +47,7 @@ Años de seguimiento & $7.1 \pm 3.5$ & $5.0 \pm 3.4$ & 0.106 & $-0.36$ \\ \botto
 \label{fig:longitudinal}
 \end{figure}
 
+\FloatBarrier
 \subsection{Parte II: relación cerebro--cuerpo por grupo}
 
 \begin{table}[h]\centering
@@ -101,4 +102,37 @@ Dentro de cada grupo, los scores cerebrales y corporales no difirieron entre muj
 \begin{subfigure}{0.49\linewidth}\includegraphics[width=\linewidth]{Progresion_CDR3/LV1_cargas_cerebro.png}\caption{Conversores: cerebro}\end{subfigure}
 \caption{Cargas de la LV1 por grupo con IC 95\,\% bootstrap. Rojo con borde negro: carga estable (el IC no cruza 0); gris: no estable. En estas figuras el rojo indica estabilidad, no contracción.}
 \label{fig:cargas}
+\end{figure}
+
+\FloatBarrier
+\subsection{Parte II: relación cerebro--cuerpo por sexo}
+Replicando el diseño de \citet{farahani2026}, se ajustó un PLS para mujeres y otro para hombres, con sanos y conversores juntos (Figura~\ref{fig:sexo}, Tabla~\ref{tab:sexo}).
+
+\begin{itemize}
+  \item \textbf{Mujeres} ($n=18$; 13 sanas, 5 conversoras): la LV1 explicó el 95.6\,\% de la covarianza y fue \textbf{significativa} ($p_{perm} = 0.048$; $r = 0.62$). Una mayor \textbf{presión arterial media} ($+0.56$) y la presencia de \textbf{hipertensión} ($+0.35$) se asociaron con más contracción cerebral (\texttt{Log\_J\_mediano} $-0.56$, \texttt{Pct\_Atrofia\_J085} $+0.61$). Es la única variable latente significativa del proyecto.
+  \item \textbf{Hombres} ($n=11$; 4 sanos, 7 conversores): la LV1 no fue significativa ($p_{perm} = 0.223$). Su correlación alta ($r = 0.87$) depende de un único conversor con diabetes, el único caso de diabetes del grupo; sin él, la correlación cae a $r = -0.32$. Por la misma razón, las cargas de los hombres no son confiables pese a que varios intervalos bootstrap no cruzan cero.
+\end{itemize}
+
+\begin{table}[h]\centering
+\caption{PLS por sexo: LV1 y cargas (IC 95\,\% bootstrap). En negrita, las cargas estables en mujeres.}\label{tab:sexo}
+\small
+\begin{tabular}{llcc}\toprule
+ & & Mujeres ($n=18$) & Hombres ($n=11$) \\ \midrule
+LV1 & \% varianza · $p_{perm}$ · $r$ & 95.6 · \textbf{0.048} · 0.62 & 78.8 · 0.223 · 0.87 \\ \midrule
+Cerebro ($X$) & \texttt{Log\_J\_mediano} & $\mathbf{-0.56}$ [$-0.75$, $-0.36$] & $+0.57$ \\
+              & \texttt{Pct\_Atrofia\_J085} & $\mathbf{+0.61}$ [0.20, 0.84] & $+0.40$ \\ \midrule
+Cuerpo ($Y$)  & Edad & $+0.04$ [$-0.52$, 0.48] & $+0.39$ \\
+              & BMI & $-0.06$ [$-0.50$, 0.33] & $+0.58$ \\
+              & Presión arterial media & $\mathbf{+0.56}$ [0.18, 0.82] & $-0.20$ \\
+              & APOE $\varepsilon 4$ & $+0.05$ [$-0.36$, 0.55] & $-0.09$ \\
+              & Hipertensión & $\mathbf{+0.35}$ [0.00, 0.63] & $+0.43$ \\
+              & Diabetes & $-0.25$ [$-0.50$, 0.00] & $+0.94$ \\ \bottomrule
+\end{tabular}\\[1mm]
+{\footnotesize En hombres no se muestran los IC: el modelo depende de un único sujeto con diabetes y sus intervalos no son confiables.}
+\end{table}
+
+\begin{figure}[h]\centering
+\includegraphics[width=0.55\linewidth]{pls_por_sexo/LV1_scores_por_sexo.png}
+\caption{Scores de la LV1 del PLS por sexo, en el formato de \citet{farahani2026}: un modelo para hombres (arriba) y otro para mujeres (abajo). Triángulo: sano estable; cuadrado: conversor; color: edad. * $p$ de permutación $< 0.05$. En hombres, la pendiente depende del conversor con diabetes (arriba a la derecha).}
+\label{fig:sexo}
 \end{figure}

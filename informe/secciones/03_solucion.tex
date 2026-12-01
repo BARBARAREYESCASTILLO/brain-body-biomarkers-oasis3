@@ -47,23 +47,24 @@ La Parte~II evalúa los biomarcadores cerebrales de la Parte~I junto con el perf
   \item \textbf{Bloques.} $X$ (cerebro): \texttt{Log\_J\_mediano} y \texttt{Pct\_Atrofia\_J085}. \texttt{J\_hipocampo\_mediano} se excluye porque $\operatorname{med}(\log J) = \log(\operatorname{med} J)$: es la misma variable que \texttt{Log\_J\_mediano}, y con una muestra pequeña duplicarla da doble peso a una misma medida. $Y$ (cuerpo): edad, BMI, presión arterial media (MAP), APOE~$\varepsilon 4$, hipertensión y diabetes.
   \item \textbf{Un PLS por grupo.} Farahani ajusta un modelo por sexo. Aquí el bucle se hace por grupo clínico (sanos estables, $n=17$; conversores, $n=12$), porque la pregunta es si la relación cerebro--cuerpo difiere entre quienes envejecen de forma estable y quienes convierten. Un PLS por grupo y sexo no es viable: el subgrupo más pequeño tiene 4 sujetos.
   \item \textbf{Sexo en los scores.} Dentro de cada grupo, los scores cerebrales y corporales de cada sujeto se comparan entre mujeres y hombres (U de Mann--Whitney).
+  \item \textbf{Un PLS por sexo.} Además, se replica el diseño original de Farahani: un modelo para mujeres ($n=18$) y otro para hombres ($n=11$), cada uno con sanos y conversores juntos, graficando los scores de la LV1 con la edad como color y el grupo como marcador.
 \end{itemize}
 El Algoritmo~\ref{alg:pls} resume el procedimiento, que conserva la estructura del código original.
 
 \begin{algorithm}[h]
-\caption{PLS cerebro--cuerpo por grupo (adaptado de Farahani et al.)}\label{alg:pls}
+\caption{PLS cerebro--cuerpo por grupo y por sexo (adaptado de Farahani et al.)}\label{alg:pls}
 \begin{algorithmic}[1]
-\Require Por grupo $g \in \{\text{sanos}, \text{conversores}\}$: $X_g$ ($n_g\times 2$), $Y_g$ ($n_g\times 6$), $B=1000$
-\For{cada grupo $g$}
+\Require Por subconjunto $g$ (grupo: sanos, conversores; o sexo: mujeres, hombres): $X_g$ ($n_g\times 2$), $Y_g$ ($n_g\times 6$), $B=1000$
+\For{cada subconjunto $g$}
   \State $X, Y \gets$ z-score por columna
   \State $\pi_1,\dots,\pi_B \gets$ permutaciones aleatorias de los sujetos \Comment{``spins'' en Farahani}
   \State $\beta_1,\dots,\beta_B \gets$ remuestreos con reemplazo sin columnas constantes
   \State $\text{res} \gets \texttt{behavioral\_pls}(X, Y, \text{perm}=\pi, \text{boot}=\beta)$ \Comment{SVD de $X^\top Y$, $p$ e IC de cargas $Y$}
   \State $\text{xload} \gets \texttt{behavioral\_pls}(Y, X, \text{boot}=\beta)$ \Comment{IC de las cargas cerebrales}
   \State Orientar cada LV: la carga $Y$ de mayor magnitud positiva
-  \State Graficar scores (cerebro vs cuerpo) por sexo y comparar mujeres vs hombres
+  \State Graficar scores (cerebro vs cuerpo); en el análisis por grupo, comparar mujeres vs hombres
   \State Graficar cargas con IC 95\,\%; estable si el IC no cruza 0
 \EndFor
-\Ensure Por grupo: \% de varianza y $p$ de cada LV, cargas con IC, scores y comparación por sexo
+\Ensure Por subconjunto: \% de varianza y $p$ de cada LV, cargas con IC y scores
 \end{algorithmic}
 \end{algorithm}

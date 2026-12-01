@@ -124,7 +124,8 @@ Se arman 1000 muestras nuevas sacando personas al azar, con repetición, y se re
 ## Sobre el estado del trabajo (para dejarlo claro desde el inicio)
 
 - **Parte I (completada):** pipeline de Jacobianos con 29 sujetos (17 sanos estables, 12 conversores), biomarcadores y figuras longitudinales.
-- **Parte II:** PLS cerebro–cuerpo adaptado del código de Farahani, un modelo por grupo (sanos y conversores), con los scores evaluados por sexo. Cada grupo muestra un patrón distinto: en los conversores el cambio cerebral covaría con la presión arterial media; en los sanos, con la edad y el tiempo de seguimiento. Sin LV significativas (p ≥ 0.11) y sin diferencias de scores entre sexos, por el N pequeño.
+- **Parte II:** PLS cerebro–cuerpo adaptado del código de Farahani, un modelo por grupo (sanos y conversores), con los scores evaluados por sexo. Cada grupo muestra un patrón distinto: en los conversores el cambio cerebral covaría con la presión arterial media; en los sanos, con la edad y el tiempo de seguimiento. Sin LV significativas por grupo (p ≥ 0.11). Por sexo (como Farahani), en las **mujeres** la LV1 es significativa (p = 0.048): más presión arterial e hipertensión ↔ más contracción cerebral. En los hombres no es confiable (depende de un solo sujeto con diabetes).
+- **Pregunta probable:** *¿p = 0.048 es un hallazgo?* → Es exploratorio: está justo bajo 0.05 y se probaron varios modelos sin corrección. Es una hipótesis para confirmar con más sujetos, coherente con que la presión arterial también apareció en los conversores.
 - **Mensaje:** mirar solo el cerebro no basta; hay que evaluar el cuerpo junto con el cerebro.
 
 Frase sugerida: *"La primera parte construyó biomarcadores estructurales individuales a partir del registro longitudinal; la segunda, en curso, busca integrarlos con factores sistémicos para entender la relación cuerpo–cerebro en el envejecimiento."*

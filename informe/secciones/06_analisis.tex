@@ -1,3 +1,4 @@
+\FloatBarrier
 \section{Análisis crítico}\label{sec:analisis}
 
 \subsection{El cerebro por sí solo no basta}
@@ -15,13 +16,15 @@ La Parte~II agrega ese contexto. Al relacionar los mismos biomarcadores con el p
   \item En los \textbf{conversores}, el cambio cerebral se asoció de forma estable con la \textbf{presión arterial media}: más presión, más contracción. Es coherente con la idea de que la carga vascular contribuye a la progresión hacia la demencia, y es una asociación que no aparece al mirar solo el cerebro.
   \item En los \textbf{sanos}, el patrón estuvo dominado por la \textbf{edad}, con una dirección inesperada (más edad, menos contracción). Se explica porque los sanos mayores tuvieron seguimientos más cortos ($\rho=-0.50$, $p=0.042$) y, por lo tanto, menos tiempo para acumular cambio. Es un ejemplo de por qué las variables corporales deben interpretarse junto con el diseño del estudio.
 \end{itemize}
-Que el mismo biomarcador cerebral se relacione con variables corporales distintas en cada grupo apoya el planteamiento central de este trabajo: para entender el envejecimiento hay que mirar el cerebro y el cuerpo en conjunto. Esta conclusión es exploratoria: ninguna variable latente fue significativa por permutación ($p \ge 0.11$) y las muestras por grupo son pequeñas.
+Que el mismo biomarcador cerebral se relacione con variables corporales distintas en cada grupo apoya el planteamiento central de este trabajo: para entender el envejecimiento hay que mirar el cerebro y el cuerpo en conjunto. En el análisis por grupo esta conclusión es exploratoria: ninguna variable latente fue significativa por permutación ($p \ge 0.11$) y las muestras por grupo son pequeñas.
 
 \subsection{El sexo}
-La literatura indica que el envejecimiento cerebral y su relación con factores sistémicos difieren entre sexos \citep{ferretti2018,farahani2026}, y por eso el diseño evaluó los scores por sexo. En esta cohorte, los scores no difirieron entre mujeres y hombres en ningún grupo. Con 4 hombres sanos y 5 mujeres conversoras, la muestra no tiene potencia para detectar esas diferencias: el resultado no permite afirmarlas ni descartarlas. El pipeline queda preparado para evaluarlas con una muestra mayor.
+La literatura indica que el envejecimiento cerebral y su relación con factores sistémicos difieren entre sexos \citep{ferretti2018,farahani2026}. En el análisis por grupo, los scores no difirieron entre mujeres y hombres. Sin embargo, al ajustar un modelo por sexo, como lo hace Farahani, apareció el único patrón cerebro--cuerpo significativo del estudio: \textbf{en las mujeres, una mayor presión arterial media y la hipertensión se asociaron con más contracción cerebral} ($p_{perm} = 0.048$). En los hombres no se encontró un patrón confiable: el modelo quedó dominado por un único conversor con diabetes.
+
+Este resultado es coherente con el de los conversores (donde la presión arterial también fue la carga estable) y apoya la idea de que la relación entre el cerebro y el cuerpo puede depender del sexo. Debe leerse con cautela: el $p$ está muy cerca de 0.05, se ajustaron varios modelos (por grupo, por sexo y con todos los sujetos) sin corrección por comparaciones múltiples, y la muestra de hombres es pequeña. Es una hipótesis concreta para confirmar con más sujetos, no una diferencia demostrada.
 
 \subsection{Comparación con Farahani et al.}
-\citet{farahani2026} aplican el mismo método con miles de variables cerebrales regionales y cientos de sujetos por sexo, y encuentran variables latentes significativas que separan efectos de envejecimiento y de metabolismo. Este trabajo reutiliza su código, pero con 2 biomarcadores globales y 12--17 sujetos por grupo. La menor dimensionalidad cerebral y el menor tamaño muestral explican la ausencia de significancia, no una falla del enfoque.
+\citet{farahani2026} aplican el mismo método con miles de variables cerebrales regionales y cientos de sujetos por sexo, y encuentran variables latentes significativas que separan efectos de envejecimiento y de metabolismo. Este trabajo reutiliza su código, pero con 2 biomarcadores globales y 11--18 sujetos por modelo. La menor dimensionalidad cerebral y el menor tamaño muestral explican que la mayoría de los modelos no alcanzara significancia, no una falla del enfoque. Aun así, el único resultado significativo surgió con el mismo diseño por sexo que usa Farahani.
 
 \subsection{Limitaciones}\label{sec:limitaciones}
 \begin{itemize}
