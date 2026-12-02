@@ -1,8 +1,5 @@
 \section{Fundamentos}
 
-\subsection{Corrección de inhomogeneidad N4}
-La intensidad observada se modela como $v(\mathbf{x}) = u(\mathbf{x})\,f(\mathbf{x}) + n(\mathbf{x})$, con $u$ la imagen verdadera, $f$ un campo de sesgo suave y $n$ ruido. En escala logarítmica el sesgo es aditivo, $\log v = \log u + \log f$, y N4 lo estima en forma iterativa con B-splines multirresolución \citep{tustison2010}.
-
 \subsection{Registro deformable simétrico (SyN)}
 Se busca una transformación $\phi(\mathbf{x}) = \mathbf{x} + \mathbf{u}(\mathbf{x})$ que alinee la imagen de seguimiento $J$ con la basal $I$. SyN \citep{avants2008} busca un difeomorfismo (suave, invertible y sin plegamientos) deformando ambas imágenes hacia un punto medio:
 \begin{equation}

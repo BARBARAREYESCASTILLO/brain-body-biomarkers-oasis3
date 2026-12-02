@@ -50,12 +50,7 @@ Motivos de pérdida [entrega]: imágenes faltantes, inconsistencias de carpetas 
 
 ## 2. Preprocesamiento y registro
 
-### 2.1 Corrección N4
-
-[entrega] Se declara aplicada sobre las imágenes basales y de seguimiento.
-**TODO: no existe código en el proyecto que llame a `ants.n4_bias_field_correction`.** Confirmar con el script por lotes.
-
-### 2.2 Registro SyN — [código] `notebooks/01_prototipo_syn_jacobiano_OAS30001.ipynb` (prototipo de un sujeto)
+### 2.1 Registro SyN — [código] `notebooks/01_prototipo_syn_jacobiano_OAS30001.ipynb` (prototipo de un sujeto)
 
 ```python
 registro = ants.registration(fixed=img_basal, moving=img_seguimiento, type_of_transform='SyN')
@@ -70,7 +65,7 @@ registro = ants.registration(fixed=img_basal, moving=img_seguimiento, type_of_tr
 - escribe `jacobianos/<OASISID>_<Grupo>_Jacobiano.nii.gz` en la grilla del T1 basal (lo comprueban `mapa_repr_2x2.py` y `mapa_longitudinal.py` con `misma_geometria`);
 - escribe `cohort_20v20_procesado.csv` con `Tiempo_Minutos` y `Estado_Procesamiento`.
 
-### 2.3 Campo de deformación y Jacobiano — [código] prototipo
+### 2.2 Campo de deformación y Jacobiano — [código] prototipo
 
 ```python
 jac_img = ants.create_jacobian_determinant_image(domain_image=img_basal, tx=registro['fwdtransforms'][0], do_log=False)
@@ -144,13 +139,13 @@ Evolución descrita en la primera entrega, con su script de origen:
 - Muestra pequeña y desbalanceada (17 vs 12).
 - J excluye la componente afín del registro.
 - Sin máscara de hipocampo (ver §4).
-- Script por lotes y N4 no verificables (ver §2).
+- Script por lotes no verificable (ver §2).
 
 ## 7. Orden de ejecución
 
 1. `notebooks/00_seleccion_cohorte_mejores_peores.ipynb`
 2. TODO: armar `cohort_20v20.csv` (script no encontrado)
-3. TODO: script por lotes N4 + SyN + Jacobiano (no encontrado; prototipo en `notebooks/01_...`)
+3. TODO: script por lotes SyN + Jacobiano (no encontrado; prototipo en `notebooks/01_...`)
 4. `calibracion.py` → QC
 5. `diagnostico_jacobianos.py` → geometrías
 6. `log_jacobiano.py` → biomarcadores y `violinplot_jacobianos.png`

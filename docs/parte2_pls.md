@@ -65,5 +65,5 @@ Primer diseño con la base completa de OASIS-3 y subgrupos CN/MCI × sexo (X = s
 
 - Ampliar la muestra para un PLS por grupo y por sexo.
 - Más variables sistémicas (análisis de sangre, como en Farahani).
-- Biomarcadores Jacobianos regionales y anualizados.
+- Biomarcadores Jacobianos regionales.
 - Variables sistémicas longitudinales.

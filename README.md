@@ -106,4 +106,4 @@ Ninguna figura muestra identificadores ni datos clínicos por sujeto. Algunos sc
 
 ## Referencias principales
 
-LaMontagne et al. (2019) OASIS-3 · Avants et al. (2008) SyN · Tustison et al. (2010) N4 · Hua et al. (2008) TBM · Krishnan et al. (2011) PLS · Farahani et al. (2026). Lista completa en [`informe/referencias.bib`](informe/referencias.bib).
+LaMontagne et al. (2019) OASIS-3 · Avants et al. (2008) SyN · Hua et al. (2008) TBM · Krishnan et al. (2011) PLS · Farahani et al. (2026). Lista completa en [`informe/referencias.bib`](informe/referencias.bib).

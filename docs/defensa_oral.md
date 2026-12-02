@@ -11,7 +11,7 @@ Explicaciones simples, para decirlas en voz alta. Cada sección tiene una frase 
 
 **En una frase:** ANTs (*Advanced Normalization Tools*) es una caja de herramientas para alinear imágenes médicas y medir cómo cambian.
 
-**Explicación:** dos resonancias de la misma persona tomadas con años de diferencia nunca quedan en la misma posición: la cabeza se mueve, cambia el ángulo y, además, el cerebro cambió. ANTs encuentra la transformación que lleva una imagen sobre la otra. Usé **ANTsPy**, su versión para Python, con tres funciones: corregir intensidades (N4), registrar (SyN) y calcular el Jacobiano.
+**Explicación:** dos resonancias de la misma persona tomadas con años de diferencia nunca quedan en la misma posición: la cabeza se mueve, cambia el ángulo y, además, el cerebro cambió. ANTs encuentra la transformación que lleva una imagen sobre la otra. Usé **ANTsPy**, su versión para Python, con dos funciones: registrar (SyN) y calcular el Jacobiano.
 
 **Pregunta probable:** *¿Por qué ANTs y no otra herramienta?* → SyN es de los algoritmos de registro deformable con mejor desempeño en comparaciones independientes (Klein et al., 2009) y calcula el Jacobiano directamente.
 

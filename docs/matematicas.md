@@ -4,32 +4,7 @@ Ecuaciones de los métodos usados en el proyecto. Cuando la implementación del 
 
 ---
 
-## 1. Corrección de inhomogeneidad N4 (Tustison et al., 2010)
-
-> Estado en el proyecto: declarada en la primera entrega; **sin código verificable** (TODO).
-
-Modelo de formación de la imagen:
-
-$$v(\mathbf{x}) = u(\mathbf{x})\,f(\mathbf{x}) + n(\mathbf{x})$$
-
-- $v$: imagen observada · $u$: imagen verdadera · $f$: campo de sesgo (suave, multiplicativo) · $n$: ruido.
-
-Si se ignora el ruido y se toma logaritmo, el sesgo pasa a ser aditivo:
-
-$$\hat v = \log v = \log u + \log f = \hat u + \hat f$$
-
-N4 estima $\hat f$ en forma iterativa:
-
-$$\hat u^{(k)} = \hat v - \hat f^{(k)}, \qquad \hat f^{(k+1)} = \hat f^{(k)} + S\!\left\{\hat u^{(k)} - \mathbb{E}\!\left[\hat u \mid \hat u^{(k)}\right]\right\}$$
-
-- $\mathbb{E}[\hat u \mid \hat u^{(k)}]$ se obtiene "afilando" (*sharpening*) el histograma de intensidades.
-- $S\{\cdot\}$ es un ajuste suave con B-splines en varias resoluciones.
-
-Imagen corregida: $u = v / \exp(\hat f)$.
-
----
-
-## 2. Registro difeomórfico SyN (Avants et al., 2008)
+## 1. Registro difeomórfico SyN (Avants et al., 2008)
 
 Se busca una transformación $\phi$ que alinee la imagen móvil $J$ (seguimiento) con la fija $I$ (basal). **[código]** `fixed = basal`, `moving = seguimiento`, `type_of_transform='SyN'` (afín + SyN).
 
@@ -50,7 +25,7 @@ Transformación completa: $\phi = \phi_2^{-1}\!\left(\tfrac12\right) \circ \phi_
 
 ---
 
-## 3. Determinante Jacobiano
+## 2. Determinante Jacobiano
 
 Si la deformación se escribe como $\phi(\mathbf{x}) = \mathbf{x} + \mathbf{u}(\mathbf{x})$, su matriz Jacobiana en 3D es:
 
@@ -78,7 +53,7 @@ $$\texttt{Pct\_Atrofia\_J085} = 100 \cdot \frac{\left|\{\mathbf{x}\in\Omega : J(
 
 ---
 
-## 4. Log-Jacobiano
+## 3. Log-Jacobiano
 
 $$\ell(\mathbf{x}) = \log J(\mathbf{x}), \qquad \text{[código]}\; \ell = \log\big(\max(J, 10^{-5})\big)$$
 
@@ -95,7 +70,7 @@ $$\texttt{Log\_J\_mediano} = \operatorname{mediana}_{\mathbf{x}\in\Omega}\, \ell
 
 ---
 
-## 5. Hippo_norm
+## 4. Hippo_norm
 
 $$\text{Hippo\_norm} = \frac{\text{TOTAL\_HIPPOCAMPUS\_VOLUME}}{\text{IntraCranialVol}}$$
 
@@ -103,7 +78,7 @@ Corrige por tamaño de cabeza: una persona con cabeza más grande tiene un hipoc
 
 ---
 
-## 6. z-score
+## 5. z-score
 
 $$z_{ij} = \frac{x_{ij} - \bar{x}_j}{s_j}, \qquad s_j = \sqrt{\frac{1}{n-1}\sum_{i=1}^{n}\left(x_{ij} - \bar{x}_j\right)^2}$$
 
@@ -111,7 +86,7 @@ Deja cada variable con media 0 y desviación 1, para que ninguna domine por sus 
 
 ---
 
-## 7. PLS conductual (McIntosh & Lobaugh, 2004; `pyls.behavioral_pls`)
+## 6. PLS conductual (McIntosh & Lobaugh, 2004; `pyls.behavioral_pls`)
 
 Con $X \in \mathbb{R}^{n\times p}$ (sistémicas) e $Y \in \mathbb{R}^{n\times q}$ (cerebrales) estandarizadas:
 
@@ -142,7 +117,7 @@ El signo de una LV es arbitrario. **[código]** Se fija para que el loading de C
 
 ---
 
-## 8. Test de permutación
+## 7. Test de permutación
 
 Pregunta: ¿la LV $k$ es más fuerte de lo que se esperaría por azar?
 
@@ -156,7 +131,7 @@ Con $B = 1000$, el p más chico posible es $1/1001 \approx 0.001$.
 
 ---
 
-## 9. Bootstrap
+## 8. Bootstrap
 
 Pregunta: ¿qué tan estable es cada loading o peso si cambia la muestra?
 

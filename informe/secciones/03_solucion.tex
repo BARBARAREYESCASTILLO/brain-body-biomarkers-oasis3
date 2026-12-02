@@ -9,14 +9,13 @@ La solución tiene dos etapas encadenadas (Figura~\ref{fig:pipeline}). La Parte~
   caja/.style={draw, rounded corners, align=center, minimum height=9mm, text width=21mm, fill=#1},
   caja/.default=gray!8, flecha/.style={-{Stealth[length=2mm]}, thick}]
 \node[caja=blue!8] (t1) {T1 basal +\\T1 seguimiento};
-\node[caja, right=of t1] (n4) {Corrección\\N4};
-\node[caja, right=of n4] (syn) {Registro SyN\\(fija: basal)};
+\node[caja, right=of t1] (syn) {Registro SyN\\(fija: basal)};
 \node[caja, right=of syn] (jac) {Jacobiano\\$J=\det\nabla\phi$\\+ QC};
 \node[caja, right=of jac] (bio) {Biomarcadores\\(3 por sujeto)\\+ figuras};
 \node[caja=orange!12, below=11mm of bio] (pls) {PLS\\cerebro--cuerpo};
 \node[caja=blue!8, left=of pls] (body) {Variables\\sistémicas (6)};
 \node[caja, right=of pls, text width=24mm] (inf) {Permutación,\\bootstrap, CV};
-\draw[flecha] (t1) -- (n4); \draw[flecha] (n4) -- (syn); \draw[flecha] (syn) -- (jac); \draw[flecha] (jac) -- (bio);
+\draw[flecha] (t1) -- (syn); \draw[flecha] (syn) -- (jac); \draw[flecha] (jac) -- (bio);
 \draw[flecha] (bio) -- (pls); \draw[flecha] (body) -- (pls); \draw[flecha] (pls) -- (inf);
 \node[draw, dashed, inner sep=3mm, fit=(t1)(bio), label={[font=\footnotesize\bfseries]above:Parte I (completada)}] {};
 \node[draw, dashed, inner sep=3mm, fit=(body)(inf), label={[font=\footnotesize\bfseries]below:Parte II}] {};
@@ -27,7 +26,7 @@ La solución tiene dos etapas encadenadas (Figura~\ref{fig:pipeline}). La Parte~
 
 \subsection{Parte I: biomarcadores Jacobianos}
 \begin{enumerate}
-  \item \textbf{Preprocesamiento.} Lectura de las T1 en formato NIfTI y corrección de inhomogeneidad N4. La corrección se declaró en la entrega parcial, pero el script por lotes que procesó la cohorte no se conservó, por lo que no puede verificarse en el código actual (Sección~\ref{sec:limitaciones}).
+  \item \textbf{Preprocesamiento.} Lectura de las T1 en formato NIfTI.
   \item \textbf{Registro longitudinal.} Para cada sujeto, la T1 basal es la imagen fija y la de seguimiento la móvil. Se usa \texttt{type\_of\_transform='SyN'} de ANTsPy, que encadena una etapa afín y una deformable. La imagen basal como referencia hace que el Jacobiano quede en el espacio anatómico inicial.
   \item \textbf{Jacobiano.} Se calcula sobre el campo deformable (\texttt{fwdtransforms[0]}), \emph{excluyendo} la componente afín, de modo que mide cambios \emph{locales} después de corregir posición, rotación y escala global.
   \item \textbf{Control de calidad.} Por sujeto: número de vóxeles con $J \le 0$ (inversiones), rango de $J$, porcentajes de vóxeles en atrofia severa ($J \le 0.85$), estabilidad ($0.95<J<1.05$) y expansión ($J \ge 1.15$), y geometría de cada volumen.
