@@ -1,0 +1,260 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+\else
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage{lmodern}
+\fi
+\usepackage[spanish,es-noshorthands]{babel}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+
+% ---------- Estilo simple ----------
+\usetheme{default}
+\definecolor{acento}{RGB}{30,80,140}
+\setbeamercolor{frametitle}{fg=acento}
+\setbeamercolor{title}{fg=acento}
+\setbeamercolor{structure}{fg=acento}
+\setbeamerfont{frametitle}{series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize items}[circle]
+\setbeamertemplate{footline}{\hfill\footnotesize\insertframenumber\,/\,\inserttotalframenumber\hspace{1em}\vspace{0.6em}}
+\graphicspath{{figuras/}}
+\newcommand{\mensaje}[1]{\begin{center}\colorbox{acento!10}{\parbox{0.85\linewidth}{\centering\large #1}}\end{center}}
+
+\title{Mirar solo el cerebro no basta}
+\subtitle{Biomarcadores Jacobianos longitudinales y su relación con el cuerpo en OASIS-3}
+\author{Bárbara Paulina Reyes Castillo}
+\institute{Escuela de Ingeniería Civil Biomédica\\Universidad de Valparaíso}
+\date{BME423 -- Procesamiento Digital de Imágenes Médicas}
+
+\begin{document}
+
+% 1 -------------------------------------------------------------
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% 2 -------------------------------------------------------------
+\begin{frame}{Motivación}
+  \begin{itemize}
+    \item El envejecimiento cerebral produce atrofia progresiva.
+    \item Distinguir el envejecimiento normal de la progresión a demencia es difícil.
+    \item Normalmente se mira \textbf{solo el cerebro} (volumen del hipocampo, grosor cortical).
+    \item Pero el cerebro no envejece aislado: presión arterial, metabolismo y genética también influyen.
+  \end{itemize}
+  \vspace{1em}
+  \mensaje{¿Qué ganamos si miramos el cerebro \textbf{y} el cuerpo al mismo tiempo?}
+\end{frame}
+
+% 3 -------------------------------------------------------------
+\begin{frame}{Objetivo}
+  \begin{block}{Parte I --- Cerebro}
+    Extraer biomarcadores del \textbf{cambio estructural} cerebral entre dos resonancias de la misma persona.
+  \end{block}
+  \vspace{0.5em}
+  \begin{block}{Parte II --- Cerebro + cuerpo}
+    Relacionar esos biomarcadores con el \textbf{perfil sistémico} (edad, presión, BMI, APOE4, hipertensión, diabetes) usando el método PLS de Farahani et al. (2026).
+  \end{block}
+\end{frame}
+
+% 4 -------------------------------------------------------------
+\begin{frame}{Datos: OASIS-3}
+  \begin{columns}[T]
+    \begin{column}{0.44\textwidth}
+      \begin{itemize}
+        \item Base longitudinal pública de envejecimiento y Alzheimer.
+        \item Resonancias T1 en varias sesiones.
+        \item Estado clínico con el \textbf{CDR} (0 = normal).
+      \end{itemize}
+      \vspace{0.5em}
+      \textbf{Dos grupos:}
+      \begin{itemize}
+        \item \textbf{Sanos estables:} CDR 0 en todas las visitas.
+        \item \textbf{Conversores:} CDR 0 al inicio que luego aumenta.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \centering\small
+      \begin{tabular}{lcc}\toprule
+        & Sanos & Conversores \\ \midrule
+        Seleccionados & 20 & 20 \\
+        Procesados & \textbf{17} & \textbf{12} \\
+        Mujeres / hombres & 13 / 4 & 5 / 7 \\
+        Años de seguimiento & 7.1 & 5.0 \\ \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 5 -------------------------------------------------------------
+\begin{frame}{Parte I: ¿cómo medimos el cambio?}
+  \centering
+  \begin{tikzpicture}[node distance=6mm, every node/.style={font=\small},
+    caja/.style={draw=acento, rounded corners, fill=acento!8, align=center, minimum height=11mm, text width=24mm},
+    flecha/.style={-{Stealth[length=2mm]}, thick, acento}]
+    \node[caja] (a) {T1 basal +\\T1 seguimiento};
+    \node[caja, right=of a] (b) {Registro\\deformable (SyN)};
+    \node[caja, right=of b] (c) {Determinante\\Jacobiano $J$};
+    \node[caja, right=of c] (d) {Biomarcadores\\por sujeto};
+    \draw[flecha] (a) -- (b); \draw[flecha] (b) -- (c); \draw[flecha] (c) -- (d);
+  \end{tikzpicture}
+  \vspace{1.2em}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{El Jacobiano} mide cuánto cambió el volumen en cada punto:
+      \begin{itemize}
+        \item $J < 1$: \textcolor{red!70!black}{contracción} (atrofia)
+        \item $J = 1$: sin cambio
+        \item $J > 1$: \textcolor{blue!70!black}{expansión} (ventrículos)
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Biomarcadores:}
+      \begin{itemize}
+        \item Mediana de $\log J$
+        \item \% de vóxeles con $J \le 0.85$ (pérdida $\ge$ 15\,\%)
+      \end{itemize}
+      \vspace{0.3em}
+      \small Herramientas: Python, ANTsPy, NiBabel.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 6 -------------------------------------------------------------
+\begin{frame}{Parte I: el cambio se ve}
+  \centering
+  \includegraphics[width=0.49\textwidth]{poster_progresion_demencia.png}\hfill
+  \includegraphics[width=0.49\textwidth]{poster_envejecimiento_normal.png}\\[0.4em]
+  \small Izquierda: conversores (CDR 0 $\to$ 3). Derecha: sanos (CDR 0 $\to$ 0).
+  \textcolor{red!70!black}{Rojo = contracción}, \textcolor{blue!70!black}{azul = expansión}.
+  \mensaje{En los conversores: más contracción del tejido y expansión ventricular.}
+\end{frame}
+
+% 7 -------------------------------------------------------------
+\begin{frame}{Parte I: pero los números solos no bastan}
+  \centering
+  \begin{tabular}{lccc}\toprule
+    & Sanos & Conversores & $p$ \\ \midrule
+    Mediana de $\log J$ & $-0.0004$ & $-0.0010$ & 0.34 \\
+    \% atrofia ($J \le 0.85$) & 8.7 & 10.7 & 0.98 \\ \bottomrule
+  \end{tabular}
+  \vspace{1em}
+  \begin{itemize}
+    \item Los 29 registros pasaron el control de calidad.
+    \item Por sí solos, los biomarcadores cerebrales \textbf{no separan} a los grupos.
+    \item Influyen el tiempo de seguimiento y que son medidas globales.
+  \end{itemize}
+  \mensaje{Mirar solo el cerebro entrega una imagen incompleta.}
+\end{frame}
+
+% 8 -------------------------------------------------------------
+\begin{frame}{Parte II: sumamos el cuerpo con PLS}
+  \begin{columns}[T]
+    \begin{column}{0.5\textwidth}
+      \textbf{PLS} busca la combinación del cerebro y la del cuerpo que \textbf{varían juntas} entre personas.
+      \vspace{0.5em}
+      \begin{itemize}
+        \item \textbf{Cerebro (X):} los 2 biomarcadores Jacobianos.
+        \item \textbf{Cuerpo (Y):} edad, BMI, presión arterial media, APOE4, hipertensión, diabetes.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \textbf{Método:}
+      \begin{itemize}
+        \item Código de Farahani et al. (2026), adaptado.
+        \item Un modelo por \textbf{grupo} y uno por \textbf{sexo}.
+        \item Permutación: ¿el patrón es real?
+        \item Bootstrap: ¿qué variables son estables?
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 9 -------------------------------------------------------------
+\begin{frame}{Parte II: cada grupo se relaciona distinto con el cuerpo}
+  \centering
+  \begin{tabular}{lccl}\toprule
+    Grupo & Varianza LV1 & $p$ & Variable del cuerpo estable \\ \midrule
+    Sanos (n = 17) & 97\,\% & 0.11 & Edad (tiempo de seguimiento) \\
+    Conversores (n = 12) & 79\,\% & 0.17 & \textbf{Presión arterial media} \\ \bottomrule
+  \end{tabular}
+  \vspace{1em}
+  \begin{itemize}
+    \item En los conversores: \textbf{más presión arterial $\to$ más contracción cerebral}.
+    \item En los sanos, el patrón lo domina el tiempo de seguimiento.
+    \item No son significativos: los grupos son pequeños.
+  \end{itemize}
+  \mensaje{El mismo biomarcador cerebral cuenta una historia distinta según el cuerpo.}
+\end{frame}
+
+% 10 ------------------------------------------------------------
+\begin{frame}{Parte II: por sexo, como Farahani}
+  \begin{columns}[c]
+    \begin{column}{0.38\textwidth}
+      \centering
+      \includegraphics[height=0.82\textheight]{pls_por_sexo/LV1_scores_por_sexo.png}
+    \end{column}
+    \begin{column}{0.58\textwidth}
+      \textbf{Mujeres (n = 18):} \textcolor{acento}{\textbf{significativo}} ($p = 0.048$)
+      \begin{itemize}
+        \item Más \textbf{presión arterial} e \textbf{hipertensión}
+        \item $\to$ más contracción cerebral.
+      \end{itemize}
+      \vspace{0.5em}
+      \textbf{Hombres (n = 11):} no significativo ($p = 0.22$)
+      \begin{itemize}
+        \item El patrón depende de un solo sujeto.
+      \end{itemize}
+      \vspace{0.5em}
+      \small Triángulo = sano, cuadrado = conversor, color = edad.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 11 ------------------------------------------------------------
+\begin{frame}{Conclusiones}
+  \begin{enumerate}
+    \item Se construyó un pipeline que mide el \textbf{cambio cerebral longitudinal} de cada persona.
+    \item Los biomarcadores cerebrales, \textbf{por sí solos}, no distinguen a sanos de conversores.
+    \item Al sumar el \textbf{cuerpo}, aparecen patrones: la \textbf{presión arterial} se asocia con más contracción, sobre todo en \textbf{mujeres}.
+  \end{enumerate}
+  \vspace{1em}
+  \mensaje{Para entender y mejorar el envejecimiento hay que mirar el cerebro \textbf{y} el cuerpo.}
+\end{frame}
+
+% 12 ------------------------------------------------------------
+\begin{frame}{Limitaciones y trabajo futuro}
+  \begin{columns}[T]
+    \begin{column}{0.48\textwidth}
+      \textbf{Limitaciones}
+      \begin{itemize}
+        \item Muestra pequeña (29 sujetos).
+        \item Biomarcadores globales, sin máscara cerebral.
+        \item Resultados exploratorios.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \textbf{Trabajo futuro}
+      \begin{itemize}
+        \item Más sujetos para separar grupo y sexo.
+        \item Más variables del cuerpo (análisis de sangre).
+        \item Biomarcadores por región (hipocampo).
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% 13 ------------------------------------------------------------
+\begin{frame}
+  \centering
+  \vspace{2em}
+  {\Huge \textcolor{acento}{¡Gracias!}}\\[1.5em]
+  {\large ¿Preguntas?}\\[2em]
+  \small Código: \texttt{github.com/BARBARAREYESCASTILLO/brain-body-biomarkers-oasis3}
+\end{frame}
+
+\end{document}
