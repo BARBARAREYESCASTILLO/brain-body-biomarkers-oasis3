@@ -14,23 +14,23 @@
 
 % ---------- Estilo simple ----------
 \usetheme{default}
-\definecolor{acento}{RGB}{30,80,140}
+\setbeamercolor{background canvas}{bg=orange!3}
+\definecolor{acento}{RGB}{180,0,150}
 \setbeamercolor{frametitle}{fg=acento}
 \setbeamercolor{title}{fg=acento}
-\setbeamercolor{structure}{fg=acento}
+\setbeamercolor{structure}{fg=black}
 \setbeamerfont{frametitle}{series=\bfseries}
 \setbeamertemplate{navigation symbols}{}
 \setbeamertemplate{itemize items}[circle]
-\setbeamertemplate{footline}{\hspace{1em}\raisebox{0.4em}{\includegraphics[height=0.4cm]{logo_ac3e_horizontal.pdf}}\hfill\footnotesize\insertframenumber\,/\,\inserttotalframenumber\hspace{1em}\vspace{0.6em}}
+\setbeamertemplate{footline}{\hspace{1em}\raisebox{0.4em}{\includegraphics[height=0.3cm]{logo_ac3e_horizontal.pdf}}\hfill\footnotesize\insertframenumber\,/\,\inserttotalframenumber\hspace{1em}\vspace{0.6em}}
 \graphicspath{{figuras/}}
-\newcommand{\mensaje}[1]{\begin{center}\colorbox{acento!10}{\parbox{0.85\linewidth}{\centering\large #1}}\end{center}}
+\newcommand{\mensaje}[1]{\begin{center}\colorbox{pink!10}{\parbox{0.85\linewidth}{\centering\large #1}}\end{center}}
 
 \title{Mirar solo el cerebro no basta}
 \subtitle{Biomarcadores Jacobianos longitudinales y su relación con el cuerpo en OASIS-3}
 \author{Bárbara Paulina Reyes Castillo}
 \institute{Escuela de Ingeniería Civil Biomédica\\Universidad de Valparaíso}
 \date{BME423 -- Procesamiento Digital de Imágenes Médicas}
-\titlegraphic{\includegraphics[height=1.3cm]{logo_ac3e.pdf}}
 
 \begin{document}
 
@@ -68,33 +68,7 @@
 \end{frame}
 
 % 4 -------------------------------------------------------------
-\begin{frame}{Datos: OASIS-3}
-  \begin{columns}[T]
-    \begin{column}{0.44\textwidth}
-      \begin{itemize}
-        \item Base longitudinal pública de envejecimiento y Alzheimer.
-        \item Resonancias T1 en varias sesiones.
-        \item Estado clínico con el \textbf{CDR} (0 = normal).
-      \end{itemize}
-      \vspace{0.5em}
-      \textbf{Dos grupos:}
-      \begin{itemize}
-        \item \textbf{Sanos estables:} CDR 0 en todas las visitas.
-        \item \textbf{Conversores:} CDR 0 al inicio que luego aumenta.
-      \end{itemize}
-    \end{column}
-    \begin{column}{0.54\textwidth}
-      \centering\small
-      \begin{tabular}{lcc}\toprule
-        & Sanos & Conversores \\ \midrule
-        Seleccionados & 20 & 20 \\
-        Procesados & \textbf{17} & \textbf{12} \\
-        Mujeres / hombres & 13 / 4 & 5 / 7 \\
-        Años de seguimiento & 7.1 & 5.0 \\ \bottomrule
-      \end{tabular}
-    \end{column}
-  \end{columns}
-\end{frame}
+\begin{frame}{Datos: OASIS-3} \begin{columns}[T] \begin{column}{0.40\textwidth} \begin{itemize} \item Base longitudinal pública de envejecimiento y Alzheimer. \item Resonancias T1 en varias sesiones. \item Estado clínico con el \textbf{CDR} (0 = normal). \end{itemize} \vspace{0.3em} \textbf{Dos grupos:} \begin{itemize} \item \textbf{Sanos estables:} CDR 0 en todas las visitas. \item \textbf{Conversores:} CDR 0 al inicio que luego aumenta. \end{itemize} \end{column} \begin{column}{0.54\textwidth} \centering\small \begin{tabular}{lcc} \toprule & Sanos & Conversores \\ \midrule Seleccionados & 20 & 20 \\ Procesados & \textbf{17} & \textbf{12} \\ Mujeres / hombres & 13 / 4 & 5 / 7 \\ Años de seguimiento & 7.1 & 5.0 \\ \bottomrule \end{tabular} \vspace{0.5em} \includegraphics[width=0.75\linewidth]{save_path.png} \end{column} \end{columns} \end{frame}
 
 % 5 -------------------------------------------------------------
 \begin{frame}{Parte I: ¿cómo medimos el cambio?}
