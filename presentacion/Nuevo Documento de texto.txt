@@ -1,0 +1,71 @@
+1. Portada (≈ 20 s)
+
+"Buenos días. Soy Bárbara Reyes y les voy a presentar Mirar solo el cerebro no basta. El trabajo tiene dos piezas matemáticas. La primera es el determinante Jacobiano, con el que mido el cambio cerebral. La segunda son los mínimos cuadrados parciales (PLS), con los que relaciono ese cambio con el cuerpo."
+
+2. Motivación (≈ 1 min)
+
+"El envejecimiento produce atrofia, y es difícil distinguir el envejecimiento normal de una persona que va camino a la demencia. Lo usual es mirar solo el cerebro. Pero la presión arterial, el metabolismo y la genética también influyen.
+
+Me apoyo en dos trabajos. Shearkhani y colaboradores usan el campo del operador Jacobiano para detectar cambios de volumen entre resonancias de una misma persona. Farahani y colaboradores, en 2026, relacionan el cerebro y el cuerpo con PLS. Uno aporta la medición y el otro el modelo estadístico."
+
+3. Objetivo (≈ 30 s)
+
+"En la Parte I transformo un par de imágenes en números: los biomarcadores del cambio. En la Parte II busco la relación entre ese bloque de números cerebrales y un bloque de variables del cuerpo."
+
+4. Datos (≈ 1 min)
+
+"Uso OASIS-3, una base longitudinal pública. El estado clínico se mide con el CDR, donde 0 es normal. (Gráfico) La mayoría de los sujetos tiene menos de 10 años de seguimiento.
+
+Los sanos estables mantienen CDR 0 y los conversores parten en 0 y aumentan. Quedaron 17 sanos y 12 conversores. Los sanos tienen un seguimiento más largo, de 7 años contra 5, y eso pesa en los resultados."
+
+5. Parte I: cómo medimos el cambio (≈ 2 min 30 s). Es el núcleo matemático de la Parte I
+
+"Registro SyN. Primero alineo la imagen de seguimiento con la basal. SyN busca una transformación difeomorfa φ, es decir, suave, invertible y que no rompe ni dobla el tejido. Esa transformación se construye integrando un campo de velocidades en el tiempo. Lo que se minimiza tiene dos términos: uno de regularidad, que penaliza deformaciones bruscas, y uno de similitud entre las imágenes. Es simétrico: las dos imágenes se deforman hacia un punto medio, para no favorecer a ninguna.
+
+Jacobiano. Con φ calculo su matriz de derivadas, el gradiente de φ, que es la identidad más el gradiente del desplazamiento. Su determinante, J, indica cuánto se escala un volumen infinitesimal en cada vóxel: J = volumen deformado / volumen original. Si J < 1 hay contracción, si J = 1 no hay cambio y si J > 1 hay expansión. Como φ es difeomorfa, J debe ser positivo, y lo verifico en el control de calidad. Uso solo la parte deformable, sin la afín, para que J mida cambios locales y no el tamaño global de la cabeza.
+
+Biomarcadores. Trabajo con el logaritmo de J, porque vuelve simétricos los cambios: duplicar el volumen da +0.69 y reducirlo a la mitad da −0.69. Sobre la región donde J > 0.1 calculo la mediana de log J y el porcentaje de vóxeles con J ≤ 0.85, que representan una pérdida de al menos 15 %. Elijo la mediana porque es robusta a vóxeles extremos."
+
+6. Parte I: el cambio se ve (≈ 45 s)
+
+"Esto es log J sobre la T1 basal. Rojo es log J negativo, o sea contracción, y azul es positivo, o sea expansión. La escala es común y centrada en cero para que las imágenes sean comparables. Los conversores muestran más contracción del tejido y más expansión ventricular."
+
+7. Parte I: los números solos no bastan (≈ 1 min)
+
+"Para comparar los grupos usé la U de Mann–Whitney, una prueba no paramétrica basada en rangos. La elegí porque con 17 y 12 sujetos no puedo suponer normalidad. Los conversores van en la dirección esperada, pero p = 0.34 y 0.98: no hay diferencia significativa.
+
+Las razones son que J es una medida global que diluye los cambios locales, y que el porcentaje de atrofia se correlaciona con los años de seguimiento (ρ de Spearman ≈ 0.50), lo que confunde la comparación."
+
+8. Parte II: PLS (≈ 2 min 30 s). Es el núcleo matemático de la Parte II
+
+"Estandarización. Primero paso cada variable a z-score: le resto la media y la divido por la desviación estándar. Así la edad, en años, y la presión, en mmHg, pesan igual.
+
+Matriz de covarianza cruzada. Con X, el cerebro, de 2 columnas, e Y, el cuerpo, de 6 columnas, calculo R = Yᵀ X / (n − 1). Cada elemento es la correlación entre una variable del cuerpo y una del cerebro.
+
+Descomposición en valores singulares. Descompongo R = U S Vᵀ. Cada par de vectores singulares es una variable latente. V da los pesos del cerebro, U los pesos del cuerpo, y el valor singular s mide cuánta covarianza captura ese par. El porcentaje explicado es s² dividido por la suma de todos los s². La diferencia con la regresión es que PLS no predice una variable a partir de otra: busca las direcciones de máxima covarianza entre los dos bloques.
+
+Scores y cargas. Proyecto a cada sujeto: Xv es su score cerebral e Yu su score corporal. Las cargas son la correlación de cada variable original con el score del otro bloque, y dicen qué variables sostienen el patrón.
+
+Validación. Uso dos técnicas de remuestreo. En la permutación desordeno a los sujetos de un bloque mil veces, lo que destruye la relación real, y recalculo s. El valor p es la fracción de veces que el azar iguala o supera al valor real. En el bootstrap remuestreo sujetos con reemplazo mil veces, alineo cada solución con la original mediante una rotación de Procrustes y obtengo intervalos de confianza del 95 % para cada carga. Si el intervalo no cruza el cero, la variable es estable."
+
+9. Parte II: por grupo (≈ 1 min)
+
+"La primera variable latente concentra la covarianza: 97 % en los sanos y 79 % en los conversores. Ese porcentaje se debe a que X tiene solo 2 columnas, así que hay como máximo 2 variables latentes.
+
+Según el bootstrap, la carga estable en los sanos es la edad, que aquí refleja el tiempo de seguimiento. En los conversores es la presión arterial media: más presión se asocia con más contracción. La permutación da p = 0.11 y 0.17, que no son significativos por el tamaño de la muestra."
+
+10. Parte II: por sexo (≈ 1 min)
+
+"Repliqué el diseño de Farahani con un modelo por sexo. En las mujeres (n = 18), la permutación da p = 0.048: presión arterial e hipertensión se asocian con más contracción. En los hombres (n = 11), p = 0.22, y la correlación entre scores cae de 0.87 a −0.32 si quito a un conversor diabético. Eso muestra lo sensible que es la estimación con muestras pequeñas."
+
+11. Conclusiones (≈ 45 s)
+
+"Primero, el Jacobiano de un registro difeomorfo permite medir el cambio cerebral de cada persona. Segundo, esa medida, por sí sola, no separa a los grupos. Tercero, al integrar el cuerpo con PLS aparece un patrón presión–atrofia, significativo en mujeres. Mirar el cerebro y el cuerpo entrega más información que el cerebro solo."
+
+12. Limitaciones (≈ 45 s)
+
+"Con 29 sujetos la permutación tiene poca potencia. Además, los biomarcadores son globales, sin máscara cerebral. Por eso los resultados son exploratorios. Como trabajo futuro: más sujetos, más variables del cuerpo y Jacobianos por región, especialmente en el hipocampo."
+
+13. Gracias (≈ 10 s)
+
+"Muchas gracias. El código está en el repositorio. Quedo atenta a sus preguntas."
